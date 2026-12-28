@@ -37,15 +37,25 @@ function App() {
 
   useEffect(() => {
     if (!opened) return;
-    const items = document.querySelectorAll('main > section, main .kicker, main .section-title, .panel, .story-grid > *, .count-box');
+    const items = [...document.querySelectorAll('main .kicker, main .section-title, .panel, .story-grid > *, .count-box')];
+    const reveal = (el) => {
+      el.classList.add('is-visible');
+      observer.unobserve(el);
+    };
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    }), { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
+      if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.95) reveal(entry.target);
+    }), { threshold: 0.03, rootMargin: '0px 0px -16px 0px' });
     items.forEach((item) => { item.classList.add('scroll-reveal'); observer.observe(item); });
-    return () => observer.disconnect();
+    const sweep = () => items.forEach((el) => {
+      if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < window.innerHeight * 0.95) reveal(el);
+    });
+    window.addEventListener('scroll', sweep, { passive: true });
+    const timer = window.setTimeout(sweep, 120);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', sweep);
+      window.clearTimeout(timer);
+    };
   }, [opened]);
 
   async function copy(text, label) {
@@ -98,7 +108,11 @@ function App() {
     <>
       <audio id="backsound" src="/audio/backsound.mp3" loop preload="metadata" />
       <header class={`cover ${opened ? 'cover-open' : ''}`} id="top">
-        <div class="cover-art" aria-hidden="true"><span class="cover-ornament">❧</span><span class="cover-house">⌂</span></div>
+        <div class="cover-art" aria-hidden="true">
+          <span class="cover-ornament">❧</span>
+          <span class="cover-house">⌂</span>
+          {Array.from({ length: 10 }, (_, i) => <span class={`spark s${i + 1}`} key={i}>✦</span>)}
+        </div>
         <div class="cover-content">
           <div class="eyebrow">Undangan Khitanan &amp; Tasyakuran</div>
           <h1>Farel <i>&amp;</i> Alvaro</h1>
