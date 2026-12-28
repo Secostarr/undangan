@@ -126,9 +126,11 @@ function App() {
         <section class="intro-section center" id="undangan"><div class="panel wrap">
           <div class="monogram">Tasyakuran</div><div class="kicker">Assalamu’alaikum Warahmatullahi Wabarakatuh</div>
           <p class="intro">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara khitanan serta tasyakuran kelahiran putra-putra kami:</p>
-          <div class="person"><h2>Erlangga Farel Davian</h2><p>Acara Khitanan</p></div>
-          <div class="ampersand">&amp;</div>
-          <div class="person"><h2>Alvaro Fathan Davian</h2><p>Tasyakuran Kelahiran · 14 Desember 2026</p></div>
+          <div class="boys-grid">
+            <article class="boy-card"><img src="/assets/farel.jpg" alt="Foto Erlangga Farel Davian" loading="lazy" /><div class="boy-info"><span>Acara Khitanan</span><h2>Erlangga<br />Farel Davian</h2></div></article>
+            <div class="boys-divider" aria-hidden="true">&amp;</div>
+            <article class="boy-card"><img src="/assets/fathan.jpg" alt="Foto Alvaro Fathan Davian" loading="lazy" /><div class="boy-info"><span>Tasyakuran Kelahiran</span><h2>Alvaro<br />Fathan Davian</h2><small>14 Desember 2026</small></div></article>
+          </div>
           <p class="intro">Putra tercinta dari Bapak Frengky Kiswantoro, S.Pd &amp; Ibu Yuni Tri Andari, S.Keb., Bdn.<br />{guestName === 'Bapak/Ibu/Saudara/i' ? 'Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa.' : `Kehadiran ${guestName} akan menjadi kebahagiaan dan doa terbaik bagi putra-putra kami.`}</p>
         </div></section>
         <section class="verse-section center"><div class="panel wrap"><div class="kicker">Firman Allah SWT · QS. Ibrahim: 7</div><p class="verse-arabic" lang="ar" dir="rtl">لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ</p><blockquote>“Sesungguhnya jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu.”</blockquote><p class="verse-note">Semoga kita senantiasa menjadi hamba yang bersyukur atas setiap karunia-Nya.</p></div></section>
