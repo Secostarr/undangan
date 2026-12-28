@@ -36,14 +36,14 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (!opened || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const items = document.querySelectorAll('main > section, .panel, .story-grid > *, .count-box');
+    if (!opened) return;
+    const items = document.querySelectorAll('main > section, main .kicker, main .section-title, .panel, .story-grid > *, .count-box');
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       }
-    }), { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    }), { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
     items.forEach((item) => { item.classList.add('scroll-reveal'); observer.observe(item); });
     return () => observer.disconnect();
   }, [opened]);
