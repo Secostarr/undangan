@@ -43,11 +43,11 @@ function App() {
       observer.unobserve(el);
     };
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.95) reveal(entry.target);
-    }), { threshold: 0.03, rootMargin: '0px 0px -16px 0px' });
+      if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.96) reveal(entry.target);
+    }), { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
     items.forEach((item) => { item.classList.add('scroll-reveal'); observer.observe(item); });
     const sweep = () => items.forEach((el) => {
-      if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < window.innerHeight * 0.95) reveal(el);
+      if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < window.innerHeight * 0.96) reveal(el);
     });
     window.addEventListener('scroll', sweep, { passive: true });
     const timer = window.setTimeout(sweep, 120);
@@ -140,7 +140,7 @@ function App() {
           <div class="event-grid">{events.map((event) => <article class="panel event-card" key={event.title}><div class="kicker">{event.title}</div><h3>{event.person}</h3><p class="date-line">Senin, 25 Januari 2027</p><p>{event.time}</p><hr /><strong>{event.place}</strong><p>{event.address}</p><a class="button" href="https://maps.google.com/?q=Bandung" target="_blank" rel="noreferrer">⌖ &nbsp; Lihat Lokasi</a></article>)}</div>
         </div></section>
         <section class="live-section center"><div class="panel wrap"><div class="kicker">Doa untuk putra kami</div><h2 class="section-title">Tasyakuran Kelahiran</h2><p class="intro">Alhamdulillah telah lahir putra kami, Alvaro Fathan Davian, pada tanggal 14 Desember 2026. Semoga tumbuh sehat, berakhlak mulia, dan menjadi kebanggaan keluarga.</p><p class="date-line">Lahir pada: Senin, 14 Desember 2026</p></div></section>
-        <section class="story-section center" id="kisah"><div class="wrap"><div class="kicker">Cerita keluarga</div><h2 class="section-title">Tumbuh bersama</h2><div class="story-grid"><img src="/assets/story.jpg" alt="Kenangan keluarga" loading="lazy" /><div class="story-copy"><h3>Syukur atas Kelahiran</h3><p>Kelahiran Alvaro Fathan Davian pada 14 Desember 2026 membawa kebahagiaan dan warna baru dalam keluarga kami. Dengan penuh rasa syukur, kami ingin berbagi kabar baik ini bersama keluarga dan sahabat.</p><h3>Langkah Pertama</h3><p>Di usia yang baik, Erlangga Farel Davian akan menjalani khitan. Mohon doa agar kedua putra kami tumbuh sehat, saleh, dan selalu dalam lindungan Allah SWT.</p></div></div></div></section>
+        <section class="story-section center" id="kisah"><div class="wrap"><div class="kicker">Cerita keluarga</div><h2 class="section-title">Tumbuh bersama</h2><div class="story-grid"><img src="/assets/story.jpg" alt="Kenangan keluarga" decoding="async" /><div class="story-copy"><h3>Syukur atas Kelahiran</h3><p>Kelahiran Alvaro Fathan Davian pada 14 Desember 2026 membawa kebahagiaan dan warna baru dalam keluarga kami. Dengan penuh rasa syukur, kami ingin berbagi kabar baik ini bersama keluarga dan sahabat.</p><h3>Langkah Pertama</h3><p>Di usia yang baik, Erlangga Farel Davian akan menjalani khitan. Mohon doa agar kedua putra kami tumbuh sehat, saleh, dan selalu dalam lindungan Allah SWT.</p></div></div></div></section>
         <section class="rsvp-section center" id="rsvp"><div class="wrap"><div class="kicker">Konfirmasi dan doa</div><h2 class="section-title">Ucapan &amp; RSVP</h2><p class="intro">Kehadiran dan doa Anda adalah kebahagiaan bagi keluarga kami.</p>
           <form class="panel form" onSubmit={submit}><div class="field"><label for="nama">Nama</label><input id="nama" name="nama" required autoComplete="name" placeholder="Nama lengkap" /></div><div class="field"><label for="hadir">Konfirmasi kehadiran</label><select id="hadir" name="hadir" required><option value="">Pilih jawaban</option><option>Hadir</option><option>Belum dapat memastikan</option><option>Berhalangan hadir</option></select></div><div class="field"><label for="pesan">Ucapan</label><textarea id="pesan" name="pesan" placeholder="Tuliskan doa dan ucapan" /></div><button class="button submit" type="submit">Kirim ✦</button>{sent && <p class="status" role="status" aria-live="polite">Terima kasih. RSVP demo ini belum mengirim data.</p>}</form>
         </div></section>
