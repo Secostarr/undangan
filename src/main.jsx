@@ -37,13 +37,13 @@ function App() {
 
   useEffect(() => {
     if (!opened || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const items = document.querySelectorAll('main > section');
+    const items = document.querySelectorAll('main > section, .panel, .story-grid > *, .count-box');
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       }
-    }), { threshold: 0.12 });
+    }), { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
     items.forEach((item) => { item.classList.add('scroll-reveal'); observer.observe(item); });
     return () => observer.disconnect();
   }, [opened]);
