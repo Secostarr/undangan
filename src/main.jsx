@@ -129,7 +129,7 @@ function App() {
           <div class="person"><h2>Erlangga Farel Davian</h2><p>Acara Khitanan</p></div>
           <div class="ampersand">&amp;</div>
           <div class="person"><h2>Fathan Davian</h2><p>Tasyakuran Kelahiran · 14 Desember 2026</p></div>
-          <p class="intro">Putra tercinta dari Bapak Frengky Kiswantoro, S.Pd &amp; Ibu Yuni Tri Andari, S.Keb., Bdn.<br />Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa.</p>
+          <p class="intro">Putra tercinta dari Bapak Frengky Kiswantoro, S.Pd &amp; Ibu Yuni Tri Andari, S.Keb., Bdn.<br />{guestName === 'Bapak/Ibu/Saudara/i' ? 'Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa.' : `Merupakan kebahagiaan bagi kami apabila ${guestName} berkenan hadir dan memberikan doa.`}</p>
         </div></section>
         <section class="verse-section center"><div class="panel wrap"><div class="kicker">Firman Allah SWT · QS. Ibrahim: 7</div><p class="verse-arabic" lang="ar" dir="rtl">لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ</p><blockquote>“Sesungguhnya jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu.”</blockquote><p class="verse-note">Semoga kita senantiasa menjadi hamba yang bersyukur atas setiap karunia-Nya.</p></div></section>
         <section class="countdown-section center"><div class="wrap"><div class="kicker">Catat tanggalnya</div><h2 class="section-title">Menuju hari tasyakuran</h2>
