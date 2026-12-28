@@ -5,11 +5,11 @@ import './style.css';
 const eventDate = new Date('2027-01-25T09:00:00+07:00');
 const events = [
   { title: 'Khitanan', person: 'Erlangga Farel Davian', time: '09.00 WIB – selesai', place: 'Kediaman Keluarga', address: 'Alamat lengkap acara' },
-  { title: 'Tasyakuran Kelahiran', person: 'Alvaro Fathan Davian', time: '11.00 WIB – selesai', place: 'Kediaman Keluarga', address: 'Alamat lengkap acara' },
+  { title: 'Tasyakuran Kelahiran', person: 'Fathan Davian', time: '11.00 WIB – selesai', place: 'Kediaman Keluarga', address: 'Alamat lengkap acara' },
 ];
 const banks = [
-  { name: 'Bank BCA', number: 'Isi nomor rekening', owner: 'Frengky & Yuni' },
-  { name: 'Bank Mandiri', number: 'Isi nomor rekening', owner: 'Frengky & Yuni' },
+  { name: 'Bank BCA', number: 'Isi nomor rekening', owner: 'Frengky Kiswantoro, S.Pd & Yuni Tri Andari, S.Keb., Bdn.' },
+  { name: 'Bank Mandiri', number: 'Isi nomor rekening', owner: 'Frengky Kiswantoro, S.Pd & Yuni Tri Andari, S.Keb., Bdn.' },
 ];
 
 function getGuestName() {
@@ -115,7 +115,7 @@ function App() {
         </div>
         <div class="cover-content">
           <div class="eyebrow">Undangan Khitanan &amp; Tasyakuran</div>
-          <h1>Farel <i>&amp;</i> Alvaro</h1>
+          <h1>Farel <i>&amp;</i> Fathan</h1>
           <p class="guest-label">Kepada Yth.</p>
           <p class="guest-name">{guestName}</p>
           <button class="button cover-button" onClick={openInvitation}>♧ &nbsp; Buka Undangan</button>
@@ -128,7 +128,7 @@ function App() {
           <p class="intro">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara khitanan serta tasyakuran kelahiran putra-putra kami:</p>
           <div class="person"><h2>Erlangga Farel Davian</h2><p>Acara Khitanan</p></div>
           <div class="ampersand">&amp;</div>
-          <div class="person"><h2>Alvaro Fathan Davian</h2><p>Tasyakuran Kelahiran · 14 Desember 2026</p></div>
+          <div class="person"><h2>Fathan Davian</h2><p>Tasyakuran Kelahiran · 14 Desember 2026</p></div>
           <p class="intro">Putra tercinta dari Bapak Frengky &amp; Ibu Yuni.<br />Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa.</p>
         </div></section>
         <section class="verse-section center"><div class="panel wrap"><div class="kicker">Firman Allah SWT · QS. Ibrahim: 7</div><p class="verse-arabic" lang="ar" dir="rtl">لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ</p><blockquote>“Sesungguhnya jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu.”</blockquote><p class="verse-note">Semoga kita senantiasa menjadi hamba yang bersyukur atas setiap karunia-Nya.</p></div></section>
@@ -139,8 +139,8 @@ function App() {
         <section class="events-section center" id="acara"><div class="wrap"><div class="kicker">Dengan penuh rasa syukur</div><h2 class="section-title">Rangkaian Acara</h2>
           <div class="event-grid">{events.map((event) => <article class="panel event-card" key={event.title}><div class="kicker">{event.title}</div><h3>{event.person}</h3><p class="date-line">Senin, 25 Januari 2027</p><p>{event.time}</p><hr /><strong>{event.place}</strong><p>{event.address}</p><a class="button" href="https://maps.google.com/?q=Bandung" target="_blank" rel="noreferrer">⌖ &nbsp; Lihat Lokasi</a></article>)}</div>
         </div></section>
-        <section class="live-section center"><div class="panel wrap"><div class="kicker">Doa untuk putra kami</div><h2 class="section-title">Tasyakuran Kelahiran</h2><p class="intro">Alhamdulillah telah lahir putra kami, Alvaro Fathan Davian, pada tanggal 14 Desember 2026. Semoga tumbuh sehat, berakhlak mulia, dan menjadi kebanggaan keluarga.</p><p class="date-line">Lahir pada: Senin, 14 Desember 2026</p></div></section>
-        <section class="story-section center" id="kisah"><div class="wrap"><div class="kicker">Cerita keluarga</div><h2 class="section-title">Tumbuh bersama</h2><div class="story-grid"><img src="/assets/story.jpg" alt="Kenangan keluarga" decoding="async" /><div class="story-copy"><h3>Syukur atas Kelahiran</h3><p>Kelahiran Alvaro Fathan Davian pada 14 Desember 2026 membawa kebahagiaan dan warna baru dalam keluarga kami. Dengan penuh rasa syukur, kami ingin berbagi kabar baik ini bersama keluarga dan sahabat.</p><h3>Langkah Pertama</h3><p>Di usia yang baik, Erlangga Farel Davian akan menjalani khitan. Mohon doa agar kedua putra kami tumbuh sehat, saleh, dan selalu dalam lindungan Allah SWT.</p></div></div></div></section>
+        <section class="live-section center"><div class="panel wrap"><div class="kicker">Doa untuk putra kami</div><h2 class="section-title">Tasyakuran Kelahiran</h2><p class="intro">Alhamdulillah telah lahir putra kami, Fathan Davian, pada tanggal 14 Desember 2026. Semoga tumbuh sehat, berakhlak mulia, dan menjadi kebanggaan keluarga.</p><p class="date-line">Lahir pada: Senin, 14 Desember 2026</p></div></section>
+        <section class="story-section center" id="kisah"><div class="wrap"><div class="kicker">Cerita keluarga</div><h2 class="section-title">Tumbuh bersama</h2><div class="story-grid"><img src="/assets/story.jpg" alt="Kenangan keluarga" decoding="async" /><div class="story-copy"><h3>Syukur atas Kelahiran</h3><p>Kelahiran Fathan Davian pada 14 Desember 2026 membawa kebahagiaan dan warna baru dalam keluarga kami. Dengan penuh rasa syukur, kami ingin berbagi kabar baik ini bersama keluarga dan sahabat.</p><h3>Langkah Pertama</h3><p>Di usia yang baik, Erlangga Farel Davian akan menjalani khitan. Mohon doa agar kedua putra kami tumbuh sehat, saleh, dan selalu dalam lindungan Allah SWT.</p></div></div></div></section>
         <section class="rsvp-section center" id="rsvp"><div class="wrap"><div class="kicker">Konfirmasi dan doa</div><h2 class="section-title">Ucapan &amp; RSVP</h2><p class="intro">Kehadiran dan doa Anda adalah kebahagiaan bagi keluarga kami.</p>
           <form class="panel form" onSubmit={submit}><div class="field"><label for="nama">Nama</label><input id="nama" name="nama" required autoComplete="name" placeholder="Nama lengkap" /></div><div class="field"><label for="hadir">Konfirmasi kehadiran</label><select id="hadir" name="hadir" required><option value="">Pilih jawaban</option><option>Hadir</option><option>Belum dapat memastikan</option><option>Berhalangan hadir</option></select></div><div class="field"><label for="pesan">Ucapan</label><textarea id="pesan" name="pesan" placeholder="Tuliskan doa dan ucapan" /></div><button class="button submit" type="submit">Kirim ✦</button>{sent && <p class="status" role="status" aria-live="polite">Terima kasih. RSVP demo ini belum mengirim data.</p>}</form>
         </div></section>
@@ -148,7 +148,7 @@ function App() {
           <div class="gift-grid">{banks.map((bank) => <article class="panel gift-card" key={bank.name}><div class="bank-mark">{bank.name}</div><strong class="account-number">{bank.number}</strong><p>a.n. {bank.owner}</p><button class="button" onClick={() => copy(bank.number, bank.name)}>{copied === bank.name ? 'Tersalin ✓' : '▣ Salin Rekening'}</button></article>)}</div>
           <article class="panel address-card"><div class="kicker">Kirim kado</div><p>Alamat pengiriman kado keluarga</p><button class="button" onClick={() => copy('Alamat pengiriman kado keluarga', 'alamat')}>{copied === 'alamat' ? 'Tersalin ✓' : '▣ Salin Alamat'}</button></article>
         </div></section>
-        <footer class="footer center"><div class="kicker">Terima kasih</div><h2>Farel &amp; Alvaro</h2><p>Keluarga Bapak Frengky &amp; Ibu Yuni · Terima kasih atas doa terbaik untuk putra-putra kami.</p></footer>
+        <footer class="footer center"><div class="kicker">Terima kasih</div><h2>Farel &amp; Fathan</h2><p>Keluarga Bapak Frengky &amp; Ibu Yuni · Terima kasih atas doa terbaik untuk putra-putra kami.</p></footer>
       </main>
       {opened && <nav class="float-actions" aria-label="Akses cepat"><button onClick={toggleMusic} aria-label={musicPlaying ? 'Jeda musik' : 'Putar musik'}>{musicPlaying ? '♫' : '♪'}</button><a href="#top" aria-label="Kembali ke atas">⌂</a><a href="#acara" aria-label="Lihat acara">♧</a><a href="#rsvp" aria-label="RSVP">♡</a><a href="#hadiah" aria-label="Hadiah">✉</a></nav>}
     </>
