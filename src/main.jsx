@@ -25,6 +25,7 @@ function getGuestName() {
 function App() {
   const guestName = getGuestName();
   const [opened, setOpened] = useState(false);
+  const [musicPlaying, setMusicPlaying] = useState(false);
   const [sent, setSent] = useState(false);
   const [remaining, setRemaining] = useState(eventDate - Date.now());
   const [copied, setCopied] = useState('');
@@ -57,6 +58,33 @@ function App() {
     }
   }
 
+  async function openInvitation() {
+    setOpened(true);
+    const audio = document.querySelector('#backsound');
+    try {
+      await audio.play();
+      setMusicPlaying(true);
+    } catch {
+      setMusicPlaying(false);
+    }
+    window.setTimeout(() => document.querySelector('#undangan')?.scrollIntoView({ behavior: 'smooth' }), 80);
+  }
+
+  async function toggleMusic() {
+    const audio = document.querySelector('#backsound');
+    if (audio.paused) {
+      try {
+        await audio.play();
+        setMusicPlaying(true);
+      } catch {
+        setMusicPlaying(false);
+      }
+    } else {
+      audio.pause();
+      setMusicPlaying(false);
+    }
+  }
+
   function submit(event) {
     event.preventDefault();
     setSent(true);
@@ -68,6 +96,7 @@ function App() {
 
   return (
     <>
+      <audio id="backsound" src="/audio/backsound.mp3" loop preload="metadata" />
       <header class={`cover ${opened ? 'cover-open' : ''}`} id="top">
         <div class="cover-art" aria-hidden="true"><span class="cover-ornament">❧</span><span class="cover-house">⌂</span></div>
         <div class="cover-content">
@@ -75,7 +104,7 @@ function App() {
           <h1>Kelahiran <i>&amp;</i> Khitanan</h1>
           <p class="guest-label">Kepada Yth.</p>
           <p class="guest-name">{guestName}</p>
-          <button class="button cover-button" onClick={() => { setOpened(true); window.setTimeout(() => document.querySelector('#undangan')?.scrollIntoView({ behavior: 'smooth' }), 80); }}>♧ &nbsp; Buka Undangan</button>
+          <button class="button cover-button" onClick={openInvitation}>♧ &nbsp; Buka Undangan</button>
         </div>
         <div class="cover-date">HARI · TANGGAL · BULAN · TAHUN</div>
       </header>
@@ -105,7 +134,7 @@ function App() {
         </div></section>
         <footer class="footer center"><div class="kicker">Terima kasih</div><h2>Keluarga Bapak &amp; Ibu</h2><p>Terima kasih atas doa terbaik untuk putra kami.</p></footer>
       </main>
-      {opened && <nav class="float-actions" aria-label="Akses cepat"><a href="#top" aria-label="Kembali ke atas">⌂</a><a href="#acara" aria-label="Lihat acara">♧</a><a href="#rsvp" aria-label="RSVP">♡</a><a href="#hadiah" aria-label="Hadiah">✉</a></nav>}
+      {opened && <nav class="float-actions" aria-label="Akses cepat"><button onClick={toggleMusic} aria-label={musicPlaying ? 'Jeda musik' : 'Putar musik'}>{musicPlaying ? '♫' : '♪'}</button><a href="#top" aria-label="Kembali ke atas">⌂</a><a href="#acara" aria-label="Lihat acara">♧</a><a href="#rsvp" aria-label="RSVP">♡</a><a href="#hadiah" aria-label="Hadiah">✉</a></nav>}
     </>
   );
 }
