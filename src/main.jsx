@@ -101,7 +101,7 @@ function App() {
         <div class="cover-art" aria-hidden="true"><span class="cover-ornament">❧</span><span class="cover-house">⌂</span></div>
         <div class="cover-content">
           <div class="eyebrow">Undangan Khitanan &amp; Tasyakuran</div>
-          <h1>Erlangga <i>&amp;</i> Alvaro</h1>
+          <h1>Farel <i>&amp;</i> Alvaro</h1>
           <p class="guest-label">Kepada Yth.</p>
           <p class="guest-name">{guestName}</p>
           <button class="button cover-button" onClick={openInvitation}>♧ &nbsp; Buka Undangan</button>
@@ -134,7 +134,7 @@ function App() {
           <div class="gift-grid">{banks.map((bank) => <article class="panel gift-card" key={bank.name}><div class="bank-mark">{bank.name}</div><strong class="account-number">{bank.number}</strong><p>a.n. {bank.owner}</p><button class="button" onClick={() => copy(bank.number, bank.name)}>{copied === bank.name ? 'Tersalin ✓' : '▣ Salin Rekening'}</button></article>)}</div>
           <article class="panel address-card"><div class="kicker">Kirim kado</div><p>Alamat pengiriman kado keluarga</p><button class="button" onClick={() => copy('Alamat pengiriman kado keluarga', 'alamat')}>{copied === 'alamat' ? 'Tersalin ✓' : '▣ Salin Alamat'}</button></article>
         </div></section>
-        <footer class="footer center"><div class="kicker">Terima kasih</div><h2>Erlangga &amp; Alvaro</h2><p>Keluarga Bapak Frengky &amp; Ibu Yuni · Terima kasih atas doa terbaik untuk putra-putra kami.</p></footer>
+        <footer class="footer center"><div class="kicker">Terima kasih</div><h2>Farel &amp; Alvaro</h2><p>Keluarga Bapak Frengky &amp; Ibu Yuni · Terima kasih atas doa terbaik untuk putra-putra kami.</p></footer>
       </main>
       {opened && <nav class="float-actions" aria-label="Akses cepat"><button onClick={toggleMusic} aria-label={musicPlaying ? 'Jeda musik' : 'Putar musik'}>{musicPlaying ? '♫' : '♪'}</button><a href="#top" aria-label="Kembali ke atas">⌂</a><a href="#acara" aria-label="Lihat acara">♧</a><a href="#rsvp" aria-label="RSVP">♡</a><a href="#hadiah" aria-label="Hadiah">✉</a></nav>}
     </>
