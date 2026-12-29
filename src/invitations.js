@@ -33,12 +33,33 @@ const sharedInvitation = {
     arabic: 'لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ',
     translation: '“Sesungguhnya jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu.”',
   },
+  gallery: [
+    { src: '/assets/hero.jpg', alt: 'Momen kebersamaan keluarga', caption: 'Kebahagiaan Keluarga' },
+    { src: '/assets/farel.jpg', alt: 'Erlangga Farel Davian', caption: 'Erlangga Farel Davian' },
+    { src: '/assets/fathan.jpg', alt: 'Alvaro Fathan Davian', caption: 'Alvaro Fathan Davian' },
+    { src: '/assets/story.jpg', alt: 'Kenangan penuh syukur', caption: 'Langkah Penuh Doa' },
+  ],
+  rsvp: {
+    enabled: true,
+    note: 'Konfirmasi kehadiran Anda membantu kami menyiapkan penyambutan terbaik.',
+  },
+  closing: {
+    heading: 'Merupakan Kehormatan Bagi Kami',
+    message: 'Atas kehadiran serta doa restu Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih yang sebesar-besarnya. Semoga keberkahan senantiasa menyertai kita semua.',
+  },
 };
 
 const records = [
   { code: 'a4s5', invitation: sharedInvitation },
   // Example second code; replace its invitation data when a different event is supplied.
   { code: 'b7k2', invitation: sharedInvitation },
+  {
+    code: 'mb27',
+    invitation: {
+      ...sharedInvitation,
+      template: 'modern-bloom',
+    },
+  },
 ];
 
 const registry = Object.create(null);

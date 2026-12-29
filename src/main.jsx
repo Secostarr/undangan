@@ -3,6 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { invitations, legacyInvitation } from './invitations.js';
 import { templates } from './templates.js';
 import { CatalogPage } from './pages/CatalogPage.jsx';
+import { ModernBloom } from './templates/ModernBloom.jsx';
 import './style.css';
 
 const DEFAULT_GUEST = 'Bapak/Ibu/Saudara/i';
@@ -72,6 +73,16 @@ function App() {
 
   if (!route) return <NotFound />;
   if (route.type === 'catalog') return <CatalogPage previewSlug={route.previewSlug} onNavigate={navigate} />;
+  if (route.invitation.template === 'modern-bloom') {
+    return (
+      <ModernBloom
+        invitation={route.invitation}
+        guestName={route.guestName}
+        defaultGuest={DEFAULT_GUEST}
+        onNavigate={navigate}
+      />
+    );
+  }
   if (route.invitation.template !== 'classic') return <NotFound />;
   return <InvitationPage invitation={route.invitation} guestName={route.guestName} />;
 }
