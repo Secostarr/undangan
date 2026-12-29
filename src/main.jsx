@@ -1,37 +1,57 @@
 import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
+import { invitations, legacyInvitation } from './invitations.js';
 import './style.css';
 
-const eventDate = new Date('2027-01-25T09:00:00+07:00');
-const events = [
-  { title: 'Khitanan', person: 'Erlangga Farel Davian', time: '09.00 WIB – selesai', place: 'Dusun VII, Boyolali', address: 'Desa Hargomulyo' },
-  { title: 'Tasyakuran Kelahiran', person: 'Alvaro Fathan Davian', time: '11.00 WIB – selesai', place: 'Dusun VII, Boyolali', address: 'Desa Hargomulyo' },
-];
-const banks = [
-  { name: 'Bank BCA', number: 'Isi nomor rekening', owner: 'Frengky Kiswantoro, S.Pd & Yuni Tri Andari, S.Keb., Bdn.' },
-  { name: 'Bank Mandiri', number: 'Isi nomor rekening', owner: 'Frengky Kiswantoro, S.Pd & Yuni Tri Andari, S.Keb., Bdn.' },
-];
+const DEFAULT_GUEST = 'Bapak/Ibu/Saudara/i';
 
-function getGuestName() {
+function formatGuestName(raw) {
+  if (!raw) return DEFAULT_GUEST;
+  let decoded;
+  try { decoded = decodeURIComponent(raw); } catch { return DEFAULT_GUEST; }
+  return decoded.replace(/[-_+]+/g, ' ').trim().replace(/\b\w/g, (char) => char.toUpperCase()) || DEFAULT_GUEST;
+}
+
+function resolveRoute() {
   const params = new URLSearchParams(window.location.search);
   const queryGuest = params.get('to') || params.get('kepada');
-  const slug = window.location.pathname.replace(/^\/+|\/+$/g, '');
-  const raw = queryGuest || (slug && slug !== 'index.html' ? slug.split('/').pop() : '');
-  if (!raw) return 'Bapak/Ibu/Saudara/i';
-  const decoded = decodeURIComponent(raw).replace(/[-_+]+/g, ' ').trim();
-  return decoded.replace(/\b\w/g, (char) => char.toUpperCase());
+  const parts = window.location.pathname.split('/').filter(Boolean);
+
+  if (!parts.length || (parts.length === 1 && parts[0] === 'index.html')) {
+    return { invitation: legacyInvitation, guestName: formatGuestName(queryGuest) };
+  }
+  if (parts.length === 2 && /^[A-Za-z0-9]{4}$/.test(parts[0])) {
+    const invitation = invitations[parts[0].toLowerCase()];
+    if (!invitation) return null;
+    return { invitation, guestName: formatGuestName(parts[1]) };
+  }
+  if (parts.length === 1 && /^[A-Za-z0-9]{4}$/.test(parts[0]) && invitations[parts[0].toLowerCase()]) return null;
+  if (parts.length === 1) return { invitation: legacyInvitation, guestName: formatGuestName(queryGuest || parts[0]) };
+  return null;
 }
 
 function App() {
-  const guestName = getGuestName();
+  const route = resolveRoute();
+  if (!route) return <NotFound />;
+  if (route.invitation.template !== 'classic') return <NotFound />;
+  return <InvitationPage invitation={route.invitation} guestName={route.guestName} />;
+}
+
+function NotFound() {
+  return <main class="not-found"><div class="not-found-card"><span>404</span><h1>Undangan tidak ditemukan</h1><p>Periksa kembali kode undangan atau tautan yang Anda terima.</p><a class="button" href="/">Kembali</a></div></main>;
+}
+
+function InvitationPage({ invitation, guestName }) {
+  const eventDate = new Date(invitation.eventDate);
+  const { children, parents, events, banks, eventDateLabel, verse } = invitation;
   const [opened, setOpened] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [sent, setSent] = useState(false);
-  const [remaining, setRemaining] = useState(eventDate - Date.now());
+  const [remaining, setRemaining] = useState(eventDate.getTime() - Date.now());
   const [copied, setCopied] = useState('');
 
   useEffect(() => {
-    const timer = window.setInterval(() => setRemaining(eventDate - Date.now()), 1000);
+    const timer = window.setInterval(() => setRemaining(eventDate.getTime() - Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -115,42 +135,42 @@ function App() {
         </div>
         <div class="cover-content">
           <div class="eyebrow">Undangan Khitanan &amp; Tasyakuran</div>
-          <h1>Farel <i>&amp;</i> Fathan</h1>
+          <h1>{children.circumcision.shortName} <i>&amp;</i> {children.birth.shortName}</h1>
           <p class="guest-label">Kepada Yth.</p>
           <p class="guest-name">{guestName}</p>
           <button class="button cover-button" onClick={openInvitation}>♧ &nbsp; Buka Undangan</button>
         </div>
-        <div class="cover-date">SENIN · 25 JANUARI 2027</div>
+        <div class="cover-date">{eventDateLabel.toUpperCase()}</div>
       </header>
       <main class={opened ? 'invitation invitation-open' : 'invitation'}>
         <section class="intro-section center" id="undangan"><div class="panel wrap">
           <div class="monogram">Tasyakuran</div><div class="kicker">Assalamu’alaikum Warahmatullahi Wabarakatuh</div>
           <p class="intro">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara khitanan serta tasyakuran kelahiran putra-putra kami:</p>
           <div class="boys-grid">
-            <article class="boy-card"><img src="/assets/farel.jpg" alt="Foto Erlangga Farel Davian" loading="lazy" /><div class="boy-info"><span>Acara Khitanan</span><h2>Erlangga<br />Farel Davian</h2></div></article>
+            <article class="boy-card"><img src={children.circumcision.portrait} alt={`Foto ${children.circumcision.name}`} loading="lazy" /><div class="boy-info"><span>Acara Khitanan</span><h2>{children.circumcision.name}</h2></div></article>
             <div class="boys-divider" aria-hidden="true">&amp;</div>
-            <article class="boy-card"><img src="/assets/fathan.jpg" alt="Foto Alvaro Fathan Davian" loading="lazy" /><div class="boy-info"><span>Tasyakuran Kelahiran</span><h2>Alvaro<br />Fathan Davian</h2><small>14 Desember 2026</small></div></article>
+            <article class="boy-card"><img src={children.birth.portrait} alt={`Foto ${children.birth.name}`} loading="lazy" /><div class="boy-info"><span>Tasyakuran Kelahiran</span><h2>{children.birth.name}</h2><small>{children.birth.birthDate}</small></div></article>
           </div>
-          <p class="intro">Putra tercinta dari Bapak Frengky Kiswantoro, S.Pd &amp; Ibu Yuni Tri Andari, S.Keb., Bdn.<br />{guestName === 'Bapak/Ibu/Saudara/i' ? 'Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa.' : `Kehadiran ${guestName} akan menjadi kebahagiaan dan doa terbaik bagi putra-putra kami.`}</p>
+          <p class="intro">Putra tercinta dari {parents.father} &amp; {parents.mother}.<br />{guestName === DEFAULT_GUEST ? `Merupakan kebahagiaan bagi kami apabila ${DEFAULT_GUEST} berkenan hadir dan memberikan doa.` : `Kehadiran ${guestName} akan menjadi kebahagiaan dan doa terbaik bagi putra-putra kami.`}</p>
         </div></section>
-        <section class="verse-section center"><div class="panel wrap"><div class="kicker">Firman Allah SWT · QS. Ibrahim: 7</div><p class="verse-arabic" lang="ar" dir="rtl">لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ</p><blockquote>“Sesungguhnya jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu.”</blockquote><p class="verse-note">Semoga kita senantiasa menjadi hamba yang bersyukur atas setiap karunia-Nya.</p></div></section>
+        <section class="verse-section center"><div class="panel wrap"><div class="kicker">Firman Allah SWT · {verse.reference}</div><p class="verse-arabic" lang="ar" dir="rtl">{verse.arabic}</p><blockquote>{verse.translation}</blockquote><p class="verse-note">Semoga kita senantiasa menjadi hamba yang bersyukur atas setiap karunia-Nya.</p></div></section>
         <section class="countdown-section center"><div class="wrap"><div class="kicker">Catat tanggalnya</div><h2 class="section-title">Menuju hari tasyakuran</h2>
           <div class="countdown">{countdown.map((value, i) => <div class="count-box" key={i}><strong>{String(value).padStart(2, '0')}</strong><span>{['Hari', 'Jam', 'Menit', 'Detik'][i]}</span></div>)}</div>
-          <p class="date-line">Senin, 25 Januari 2027</p>
+          <p class="date-line">{eventDateLabel}</p>
         </div></section>
         <section class="events-section center" id="acara"><div class="wrap"><div class="kicker">Dengan penuh rasa syukur</div><h2 class="section-title">Rangkaian Acara</h2>
-          <div class="event-grid">{events.map((event) => <article class="panel event-card" key={event.title}><div class="kicker">{event.title}</div><h3>{event.person}</h3><p class="date-line">Senin, 25 Januari 2027</p><p>{event.time}</p><hr /><strong>{event.place}</strong><p>{event.address}</p><a class="button" href="https://maps.google.com/?q=Dusun+VII+Boyolali+Desa+Hargomulyo" target="_blank" rel="noreferrer">⌖ &nbsp; Lihat Lokasi</a></article>)}</div>
+          <div class="event-grid">{events.map((event) => <article class="panel event-card" key={event.title}><div class="kicker">{event.title}</div><h3>{children[event.child].name}</h3><p class="date-line">{eventDateLabel}</p><p>{event.time}</p><hr /><strong>{event.place}</strong><p>{event.address}</p><a class="button" href={event.mapUrl} target="_blank" rel="noreferrer">⌖ &nbsp; Lihat Lokasi</a></article>)}</div>
         </div></section>
-        <section class="live-section center"><div class="panel wrap"><div class="kicker">Doa untuk putra kami</div><h2 class="section-title">Tasyakuran Kelahiran</h2><p class="intro">Alhamdulillah telah lahir putra kami, Alvaro Fathan Davian, pada tanggal 14 Desember 2026. Semoga tumbuh sehat, berakhlak mulia, dan menjadi kebanggaan keluarga.</p><p class="date-line">Lahir pada: Senin, 14 Desember 2026</p></div></section>
-        <section class="story-section center" id="kisah"><div class="wrap"><div class="kicker">Cerita keluarga</div><h2 class="section-title">Tumbuh bersama</h2><div class="story-grid"><img src="/assets/story.jpg" alt="Kenangan keluarga" decoding="async" /><div class="story-copy"><h3>Syukur atas Kelahiran</h3><p>Kelahiran Alvaro Fathan Davian pada 14 Desember 2026 membawa kebahagiaan dan warna baru dalam keluarga kami. Dengan penuh rasa syukur, kami ingin berbagi kabar baik ini bersama keluarga dan sahabat.</p><h3>Langkah Pertama</h3><p>Di usia yang baik, Erlangga Farel Davian akan menjalani khitan. Mohon doa agar kedua putra kami tumbuh sehat, saleh, dan selalu dalam lindungan Allah SWT.</p></div></div></div></section>
+        <section class="live-section center"><div class="panel wrap"><div class="kicker">Doa untuk putra kami</div><h2 class="section-title">Tasyakuran Kelahiran</h2><p class="intro">Alhamdulillah telah lahir putra kami, {children.birth.name}, pada tanggal {children.birth.birthDate}. Semoga tumbuh sehat, berakhlak mulia, dan menjadi kebanggaan keluarga.</p><p class="date-line">Lahir pada: {children.birth.birthDate}</p></div></section>
+        <section class="story-section center" id="kisah"><div class="wrap"><div class="kicker">Cerita keluarga</div><h2 class="section-title">Tumbuh bersama</h2><div class="story-grid"><img src="/assets/story.jpg" alt="Kenangan keluarga" decoding="async" /><div class="story-copy"><h3>Syukur atas Kelahiran</h3><p>Kelahiran {children.birth.name} pada {children.birth.birthDate} membawa kebahagiaan dan warna baru dalam keluarga kami. Dengan penuh rasa syukur, kami ingin berbagi kabar baik ini bersama keluarga dan sahabat.</p><h3>Langkah Pertama</h3><p>Di usia yang baik, {children.circumcision.name} akan menjalani khitan. Mohon doa agar kedua putra kami tumbuh sehat, saleh, dan selalu dalam lindungan Allah SWT.</p></div></div></div></section>
         <section class="rsvp-section center" id="rsvp"><div class="wrap"><div class="kicker">Konfirmasi dan doa</div><h2 class="section-title">Ucapan &amp; RSVP</h2><p class="intro">Kehadiran dan doa Anda adalah kebahagiaan bagi keluarga kami.</p>
           <form class="panel form" onSubmit={submit}><div class="field"><label for="nama">Nama</label><input id="nama" name="nama" required autoComplete="name" placeholder="Nama lengkap" /></div><div class="field"><label for="hadir">Konfirmasi kehadiran</label><select id="hadir" name="hadir" required><option value="">Pilih jawaban</option><option>Hadir</option><option>Belum dapat memastikan</option><option>Berhalangan hadir</option></select></div><div class="field"><label for="pesan">Ucapan</label><textarea id="pesan" name="pesan" placeholder="Tuliskan doa dan ucapan" /></div><button class="button submit" type="submit">Kirim ✦</button>{sent && <p class="status" role="status" aria-live="polite">Terima kasih. RSVP demo ini belum mengirim data.</p>}</form>
         </div></section>
         <section class="gift-section center" id="hadiah"><div class="wrap"><div class="kicker">Tanda kasih</div><h2 class="section-title">Kado &amp; Tanda Kasih</h2><p class="intro">Doa restu Anda merupakan hadiah terbaik bagi putra kami. Bagi yang ingin berbagi tanda kasih, dapat melalui rekening atau alamat berikut.</p>
-          <div class="gift-grid">{banks.map((bank) => <article class="panel gift-card" key={bank.name}><div class="bank-mark">{bank.name}</div><strong class="account-number">{bank.number}</strong><p>a.n. {bank.owner}</p><button class="button" onClick={() => copy(bank.number, bank.name)}>{copied === bank.name ? 'Tersalin ✓' : '▣ Salin Rekening'}</button></article>)}</div>
+          <div class="gift-grid">{banks.map((bank) => <article class="panel gift-card" key={bank.name}><div class="bank-mark">{bank.name}</div><strong class="account-number">{bank.number}</strong><p>a.n. {parents.father} &amp; {parents.mother}</p><button class="button" onClick={() => copy(bank.number, bank.name)}>{copied === bank.name ? 'Tersalin ✓' : '▣ Salin Rekening'}</button></article>)}</div>
           <article class="panel address-card"><div class="kicker">Kirim kado</div><p>Alamat pengiriman kado keluarga</p><button class="button" onClick={() => copy('Alamat pengiriman kado keluarga', 'alamat')}>{copied === 'alamat' ? 'Tersalin ✓' : '▣ Salin Alamat'}</button></article>
         </div></section>
-        <footer class="footer center"><div class="kicker">Terima kasih</div><h2>Farel &amp; Fathan</h2><p>Keluarga Bapak Frengky Kiswantoro, S.Pd &amp; Ibu Yuni Tri Andari, S.Keb., Bdn. · Terima kasih atas doa terbaik untuk putra-putra kami.</p></footer>
+        <footer class="footer center"><div class="kicker">Terima kasih</div><h2>{children.circumcision.shortName} &amp; {children.birth.shortName}</h2><p>Keluarga {parents.father} &amp; {parents.mother} · Terima kasih atas doa terbaik untuk putra-putra kami.</p></footer>
       </main>
       {opened && <nav class="float-actions" aria-label="Akses cepat"><button onClick={toggleMusic} aria-label={musicPlaying ? 'Jeda musik' : 'Putar musik'}>{musicPlaying ? '♫' : '♪'}</button><a href="#top" aria-label="Kembali ke atas">⌂</a><a href="#acara" aria-label="Lihat acara">♧</a><a href="#rsvp" aria-label="RSVP">♡</a><a href="#hadiah" aria-label="Hadiah">✉</a></nav>}
     </>
