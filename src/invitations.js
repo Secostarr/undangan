@@ -34,7 +34,6 @@ const sharedInvitation = {
     translation: '“Sesungguhnya jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu.”',
   },
   gallery: [
-    { src: '/assets/hero.jpg', alt: 'Momen kebersamaan keluarga', caption: 'Kebahagiaan Keluarga' },
     { src: '/assets/farel.jpg', alt: 'Erlangga Farel Davian', caption: 'Erlangga Farel Davian' },
     { src: '/assets/fathan.jpg', alt: 'Alvaro Fathan Davian', caption: 'Alvaro Fathan Davian' },
     { src: '/assets/story.jpg', alt: 'Kenangan penuh syukur', caption: 'Langkah Penuh Doa' },
