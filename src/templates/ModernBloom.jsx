@@ -323,7 +323,7 @@ export function ModernBloom({ invitation, guestName, defaultGuest, onNavigate })
                 <div class="mb-honorees">
                   <article class="mb-honoree-card mb-reveal mb-fade-up" style={{ '--mb-delay': '80ms' }}>
                     <div class="mb-portrait-arch">
-                      <img src={children.circumcision.portrait} alt={children.circumcision.name} loading="lazy" />
+                      <img src={children.circumcision.portrait} alt={children.circumcision.name} loading="lazy" decoding="async" />
                     </div>
                     <span class="mb-tag">Acara Khitanan</span>
                     <h2>{children.circumcision.name}</h2>
@@ -333,7 +333,7 @@ export function ModernBloom({ invitation, guestName, defaultGuest, onNavigate })
 
                   <article class="mb-honoree-card mb-reveal mb-fade-up" style={{ '--mb-delay': '180ms' }}>
                     <div class="mb-portrait-arch">
-                      <img src={children.birth.portrait} alt={children.birth.name} loading="lazy" />
+                      <img src={children.birth.portrait} alt={children.birth.name} loading="lazy" decoding="async" />
                     </div>
                     <span class="mb-tag">Tasyakuran Kelahiran</span>
                     <h2>{children.birth.name}</h2>
@@ -428,7 +428,7 @@ export function ModernBloom({ invitation, guestName, defaultGuest, onNavigate })
                     style={{ '--mb-delay': `${idx * 95}ms` }}
                   >
                     <div class="mb-gallery-frame">
-                      <img src={item.src} alt={item.alt || item.caption || 'Foto momen'} loading="lazy" />
+                      <img src={item.src} alt={item.alt || item.caption || 'Foto momen'} loading="lazy" decoding="async" />
                     </div>
                     {item.caption && <figcaption>{item.caption}</figcaption>}
                   </figure>

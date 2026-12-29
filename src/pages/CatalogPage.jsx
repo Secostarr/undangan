@@ -15,6 +15,15 @@ function UseTemplateModal({ template, onClose, onNavigate }) {
   const [guestInput, setGuestInput] = useState('Bapak Budi');
   const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    if (!template) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [template, onClose]);
+
   if (!template) return null;
 
   const sampleCode = template.sampleCode || 'kode';
@@ -65,16 +74,18 @@ function UseTemplateModal({ template, onClose, onNavigate }) {
         <div class="cat-modal-actions">
           {template.available ? (
             <>
-              <button
-                type="button"
+              <a
                 class="cat-btn cat-btn-primary"
-                onClick={() => {
+                href={samplePath}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
                   onClose();
                   onNavigate(samplePath);
                 }}
               >
                 Buka Undangan
-              </button>
+              </a>
               <button type="button" class="cat-btn cat-btn-ghost" onClick={copyLink}>
                 {copied ? 'Tautan Tersalin ✓' : 'Salin Tautan'}
               </button>
@@ -148,7 +159,7 @@ export function CatalogPage({ previewSlug, onNavigate }) {
           </a>
           <div class="cat-detail-grid">
             <div class="cat-detail-frame">
-              <img src={previewTemplate.previewImage} alt={`Preview ${previewTemplate.name}`} />
+              <img src={previewTemplate.previewImage} alt={`Preview ${previewTemplate.name}`} decoding="async" width="600" height="760" />
             </div>
             <div class="cat-detail-info">
               <div class="cat-meta-row">
@@ -227,7 +238,7 @@ export function CatalogPage({ previewSlug, onNavigate }) {
                   onClick={(e) => handleNavClick(e, tpl.previewPath)}
                   aria-label={`Preview ${tpl.name}`}
                 >
-                  <img src={tpl.previewImage} alt={`Desain ${tpl.name}`} loading="lazy" />
+                  <img src={tpl.previewImage} alt={`Desain ${tpl.name}`} loading="lazy" decoding="async" width="600" height="760" />
                   <span class={`cat-badge ${tpl.available ? 'is-ready' : ''}`}>{tpl.status}</span>
                 </a>
                 <div class="cat-card-body">

@@ -385,7 +385,7 @@ export function JavaneseHeritage({ invitation, guestName, defaultGuest, onNaviga
                 <div class="jh-honorees">
                   <article class="jh-honoree-card jh-reveal jh-fade-up" style={{ '--jh-delay': '80ms' }}>
                     <div class="jh-portrait-frame">
-                      <img src={children.circumcision.portrait} alt={children.circumcision.name} loading="lazy" />
+                      <img src={children.circumcision.portrait} alt={children.circumcision.name} loading="lazy" decoding="async" />
                     </div>
                     <span class="jh-badge">Acara Khitanan</span>
                     <h2>{children.circumcision.name}</h2>
@@ -397,7 +397,7 @@ export function JavaneseHeritage({ invitation, guestName, defaultGuest, onNaviga
 
                   <article class="jh-honoree-card jh-reveal jh-fade-up" style={{ '--jh-delay': '180ms' }}>
                     <div class="jh-portrait-frame">
-                      <img src={children.birth.portrait} alt={children.birth.name} loading="lazy" />
+                      <img src={children.birth.portrait} alt={children.birth.name} loading="lazy" decoding="async" />
                     </div>
                     <span class="jh-badge">Tasyakuran Kelahiran</span>
                     <h2>{children.birth.name}</h2>
@@ -511,7 +511,7 @@ export function JavaneseHeritage({ invitation, guestName, defaultGuest, onNaviga
                     style={{ '--jh-delay': `${idx * 120}ms` }}
                   >
                     <div class="jh-gallery-frame">
-                      <img src={item.src} alt={item.alt || item.caption || 'Foto keluarga'} loading="lazy" />
+                      <img src={item.src} alt={item.alt || item.caption || 'Foto keluarga'} loading="lazy" decoding="async" />
                     </div>
                     {item.caption && <figcaption>{item.caption}</figcaption>}
                   </figure>

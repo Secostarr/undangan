@@ -645,3 +645,19 @@ body.is-catalog {
     text-align: center;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-card,
+  .cat-card-media img,
+  .cat-btn,
+  .cat-filter,
+  .cat-links a {
+    transition: none !important;
+  }
+
+  .cat-card:hover,
+  .cat-card:hover .cat-card-media img,
+  .cat-btn:hover {
+    transform: none !important;
+  }
+}

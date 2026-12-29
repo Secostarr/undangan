@@ -1,11 +1,13 @@
 import { render } from 'preact';
+import { lazy, Suspense } from 'preact/compat';
 import { useEffect, useState } from 'preact/hooks';
 import { invitations, legacyInvitation } from './invitations.js';
 import { templates } from './templates.js';
-import { CatalogPage } from './pages/CatalogPage.jsx';
-import { ModernBloom } from './templates/ModernBloom.jsx';
-import { JavaneseHeritage } from './templates/JavaneseHeritage.jsx';
 import './style.css';
+
+const CatalogPage = lazy(() => import('./pages/CatalogPage.jsx').then((m) => ({ default: m.CatalogPage })));
+const ModernBloom = lazy(() => import('./templates/ModernBloom.jsx').then((m) => ({ default: m.ModernBloom })));
+const JavaneseHeritage = lazy(() => import('./templates/JavaneseHeritage.jsx').then((m) => ({ default: m.JavaneseHeritage })));
 
 const DEFAULT_GUEST = 'Bapak/Ibu/Saudara/i';
 const DEFAULT_TITLE = 'Khitanan Farel & Tasyakuran Alvaro';
@@ -37,7 +39,7 @@ function resolveRoute(pathname = window.location.pathname, search = window.locat
   if (parts.length === 2 && /^[A-Za-z0-9]{4}$/.test(parts[0])) {
     const invitation = invitations[parts[0].toLowerCase()];
     if (!invitation) return null;
-    return { type: 'invitation', invitation, guestName: formatGuestName(parts[1]) };
+    return { type: 'invitation', invitation, guestName: formatGuestName(queryGuest || parts[1]) };
   }
   if (parts.length === 1 && /^[A-Za-z0-9]{4}$/.test(parts[0]) && invitations[parts[0].toLowerCase()]) return null;
   if (parts.length === 1) return { type: 'invitation', invitation: legacyInvitation, guestName: formatGuestName(queryGuest || parts[0]) };
@@ -60,6 +62,10 @@ function App() {
       document.title = '404 · Undangan Tidak Ditemukan';
     } else if (route.type === 'catalog') {
       document.title = 'Katalog Template Undangan · Secostarr';
+    } else if (route.invitation.template === 'modern-bloom') {
+      document.title = `${route.invitation.title} · Modern Bloom`;
+    } else if (route.invitation.template === 'javanese-heritage') {
+      document.title = `${route.invitation.title} · Javanese Heritage`;
     } else {
       document.title = DEFAULT_TITLE;
     }
@@ -72,34 +78,76 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  if (!route) return <NotFound />;
-  if (route.type === 'catalog') return <CatalogPage previewSlug={route.previewSlug} onNavigate={navigate} />;
+  if (!route) return <NotFound onNavigate={navigate} />;
+  if (route.type === 'catalog') {
+    return (
+      <Suspense fallback={<div class="route-loading" aria-busy="true">Memuat katalog…</div>}>
+        <CatalogPage previewSlug={route.previewSlug} onNavigate={navigate} />
+      </Suspense>
+    );
+  }
   if (route.invitation.template === 'modern-bloom') {
     return (
-      <ModernBloom
-        invitation={route.invitation}
-        guestName={route.guestName}
-        defaultGuest={DEFAULT_GUEST}
-        onNavigate={navigate}
-      />
+      <Suspense fallback={<div class="route-loading" aria-busy="true">Memuat undangan…</div>}>
+        <ModernBloom
+          invitation={route.invitation}
+          guestName={route.guestName}
+          defaultGuest={DEFAULT_GUEST}
+          onNavigate={navigate}
+        />
+      </Suspense>
     );
   }
   if (route.invitation.template === 'javanese-heritage') {
     return (
-      <JavaneseHeritage
-        invitation={route.invitation}
-        guestName={route.guestName}
-        defaultGuest={DEFAULT_GUEST}
-        onNavigate={navigate}
-      />
+      <Suspense fallback={<div class="route-loading" aria-busy="true">Memuat undangan…</div>}>
+        <JavaneseHeritage
+          invitation={route.invitation}
+          guestName={route.guestName}
+          defaultGuest={DEFAULT_GUEST}
+          onNavigate={navigate}
+        />
+      </Suspense>
     );
   }
-  if (route.invitation.template !== 'classic') return <NotFound />;
+  if (route.invitation.template !== 'classic') return <NotFound onNavigate={navigate} />;
   return <InvitationPage invitation={route.invitation} guestName={route.guestName} />;
 }
 
-function NotFound() {
-  return <main class="not-found"><div class="not-found-card"><span>404</span><h1>Undangan tidak ditemukan</h1><p>Periksa kembali kode undangan atau tautan yang Anda terima.</p><a class="button" href="/">Kembali</a></div></main>;
+function NotFound({ onNavigate }) {
+  return (
+    <main class="not-found">
+      <div class="not-found-card">
+        <span>404</span>
+        <h1>Undangan tidak ditemukan</h1>
+        <p>Periksa kembali kode undangan atau tautan yang Anda terima.</p>
+        <div class="not-found-actions">
+          <a
+            class="button"
+            href="/"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              onNavigate('/');
+            }}
+          >
+            Kembali
+          </a>
+          <a
+            class="button"
+            href="/templates"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              onNavigate('/templates');
+            }}
+          >
+            Lihat Katalog
+          </a>
+        </div>
+      </div>
+    </main>
+  );
 }
 
 function InvitationPage({ invitation, guestName }) {
@@ -119,6 +167,11 @@ function InvitationPage({ invitation, guestName }) {
   useEffect(() => {
     if (!opened) return;
     const items = [...document.querySelectorAll('main .kicker, main .section-title, .panel, .story-grid > *, .count-box')];
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      items.forEach((item) => item.classList.add('is-visible'));
+      return;
+    }
     const reveal = (el) => {
       el.classList.add('is-visible');
       observer.unobserve(el);
