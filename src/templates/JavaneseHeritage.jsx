@@ -340,6 +340,14 @@ export function JavaneseHeritage({ invitation, guestName, defaultGuest, onNaviga
 
       {/* Symmetrical Cover Undangan */}
       <header class={`jh-cover ${opened ? 'is-opened' : ''}`} id="jh-top">
+        <img
+          class="jh-cover-art"
+          src="/assets/previews/javanese-forest-scene.svg"
+          alt=""
+          aria-hidden="true"
+          fetchpriority="high"
+          decoding="async"
+        />
         <div class="jh-kawung-layer" aria-hidden="true" />
         <div class="jh-warm-aura" aria-hidden="true" />
         <div class="jh-forest-life" aria-hidden="true">
