@@ -1,9 +1,12 @@
 import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { invitations, legacyInvitation } from './invitations.js';
+import { templates } from './templates.js';
+import { CatalogPage } from './pages/CatalogPage.jsx';
 import './style.css';
 
 const DEFAULT_GUEST = 'Bapak/Ibu/Saudara/i';
+const DEFAULT_TITLE = 'Khitanan Farel & Tasyakuran Alvaro';
 
 function formatGuestName(raw) {
   if (!raw) return DEFAULT_GUEST;
@@ -12,27 +15,63 @@ function formatGuestName(raw) {
   return decoded.replace(/[-_+]+/g, ' ').trim().replace(/\b\w/g, (char) => char.toUpperCase()) || DEFAULT_GUEST;
 }
 
-function resolveRoute() {
-  const params = new URLSearchParams(window.location.search);
+function resolveRoute(pathname = window.location.pathname, search = window.location.search) {
+  const params = new URLSearchParams(search);
   const queryGuest = params.get('to') || params.get('kepada');
-  const parts = window.location.pathname.split('/').filter(Boolean);
+  const parts = pathname.split('/').filter(Boolean);
+
+  if (parts[0] === 'templates') {
+    if (parts.length === 1) return { type: 'catalog', previewSlug: null };
+    if (parts.length === 2) {
+      const found = templates.find((t) => t.slug === parts[1] || t.id === parts[1]);
+      return found ? { type: 'catalog', previewSlug: found.slug } : null;
+    }
+    return null;
+  }
 
   if (!parts.length || (parts.length === 1 && parts[0] === 'index.html')) {
-    return { invitation: legacyInvitation, guestName: formatGuestName(queryGuest) };
+    return { type: 'invitation', invitation: legacyInvitation, guestName: formatGuestName(queryGuest) };
   }
   if (parts.length === 2 && /^[A-Za-z0-9]{4}$/.test(parts[0])) {
     const invitation = invitations[parts[0].toLowerCase()];
     if (!invitation) return null;
-    return { invitation, guestName: formatGuestName(parts[1]) };
+    return { type: 'invitation', invitation, guestName: formatGuestName(parts[1]) };
   }
   if (parts.length === 1 && /^[A-Za-z0-9]{4}$/.test(parts[0]) && invitations[parts[0].toLowerCase()]) return null;
-  if (parts.length === 1) return { invitation: legacyInvitation, guestName: formatGuestName(queryGuest || parts[0]) };
+  if (parts.length === 1) return { type: 'invitation', invitation: legacyInvitation, guestName: formatGuestName(queryGuest || parts[0]) };
   return null;
 }
 
 function App() {
-  const route = resolveRoute();
+  const [locationKey, setLocationKey] = useState(() => `${window.location.pathname}${window.location.search}`);
+
+  useEffect(() => {
+    const onPopState = () => setLocationKey(`${window.location.pathname}${window.location.search}`);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const route = resolveRoute(window.location.pathname, window.location.search);
+
+  useEffect(() => {
+    if (!route) {
+      document.title = '404 · Undangan Tidak Ditemukan';
+    } else if (route.type === 'catalog') {
+      document.title = 'Katalog Template Undangan · Secostarr';
+    } else {
+      document.title = DEFAULT_TITLE;
+    }
+  }, [locationKey]);
+
+  function navigate(to) {
+    if (`${window.location.pathname}${window.location.search}` === to) return;
+    window.history.pushState({}, '', to);
+    setLocationKey(to);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
   if (!route) return <NotFound />;
+  if (route.type === 'catalog') return <CatalogPage previewSlug={route.previewSlug} onNavigate={navigate} />;
   if (route.invitation.template !== 'classic') return <NotFound />;
   return <InvitationPage invitation={route.invitation} guestName={route.guestName} />;
 }

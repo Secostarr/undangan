@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/templates", "destination": "/index.html" },
+    { "source": "/templates/:slug([a-z0-9-]+)", "destination": "/index.html" },
     { "source": "/:code([A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9])/:guest([A-Za-z0-9-]+)", "destination": "/index.html" },
     { "source": "/:guest([A-Za-z0-9-]+)", "destination": "/index.html" }
   ]

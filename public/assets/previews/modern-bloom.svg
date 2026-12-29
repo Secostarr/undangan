@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" fill="none">
+  <defs>
+    <linearGradient id="mb-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcfaf6"/>
+      <stop offset="100%" stop-color="#f2ebe1"/>
+    </linearGradient>
+    <linearGradient id="mb-petal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9c4c7"/>
+      <stop offset="100%" stop-color="#d59ca4"/>
+    </linearGradient>
+    <linearGradient id="mb-leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9cb59c"/>
+      <stop offset="100%" stop-color="#658268"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="760" fill="url(#mb-bg)"/>
+  <rect x="34" y="34" width="532" height="692" rx="22" fill="#ffffff" stroke="#e4d6c8" stroke-width="1.5"/>
+  <path d="M120 660V300c0-99 81-180 180-180s180 81 180 180v360H120Z" fill="#fbf7f2" stroke="#d8c3b2" stroke-width="1.5"/>
+  <!-- Top floral cluster -->
+  <g opacity="0.92">
+    <ellipse cx="145" cy="145" rx="46" ry="18" transform="rotate(-35 145 145)" fill="url(#mb-leaf)"/>
+    <ellipse cx="188" cy="112" rx="38" ry="14" transform="rotate(-15 188 112)" fill="url(#mb-leaf)"/>
+    <ellipse cx="455" cy="145" rx="46" ry="18" transform="rotate(35 455 145)" fill="url(#mb-leaf)"/>
+    <ellipse cx="412" cy="112" rx="38" ry="14" transform="rotate(15 412 112)" fill="url(#mb-leaf)"/>
+    <circle cx="150" cy="160" r="24" fill="url(#mb-petal)"/>
+    <circle cx="176" cy="138" r="18" fill="#f3d7da"/>
+    <circle cx="152" cy="158" r="7" fill="#d9a66c"/>
+    <circle cx="450" cy="160" r="24" fill="url(#mb-petal)"/>
+    <circle cx="424" cy="138" r="18" fill="#f3d7da"/>
+    <circle cx="448" cy="158" r="7" fill="#d9a66c"/>
+  </g>
+  <!-- Bottom floral cluster -->
+  <g opacity="0.92">
+    <ellipse cx="155" cy="612" rx="42" ry="15" transform="rotate(28 155 612)" fill="url(#mb-leaf)"/>
+    <ellipse cx="445" cy="612" rx="42" ry="15" transform="rotate(-28 445 612)" fill="url(#mb-leaf)"/>
+    <circle cx="172" cy="598" r="22" fill="url(#mb-petal)"/>
+    <circle cx="196" cy="616" r="15" fill="#f3d7da"/>
+    <circle cx="428" cy="598" r="22" fill="url(#mb-petal)"/>
+    <circle cx="404" cy="616" r="15" fill="#f3d7da"/>
+  </g>
+  <text x="300" y="254" text-anchor="middle" fill="#6f826e" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">MODERN BLOOM EDITION</text>
+  <text x="300" y="328" text-anchor="middle" fill="#3a2f2b" font-family="Georgia,serif" font-size="44">Aulia &amp; Rizky</text>
+  <text x="300" y="366" text-anchor="middle" fill="#8b776d" font-family="Georgia,serif" font-style="italic" font-size="17">Floral Contemporary Invitation</text>
+  <line x1="235" y1="396" x2="365" y2="396" stroke="#d5b8ab"/>
+  <text x="300" y="438" text-anchor="middle" fill="#6f625c" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">MINGGU · 14 MARET 2027</text>
+  <rect x="206" y="478" width="188" height="44" rx="22" fill="#5b755d"/>
+  <text x="300" y="505" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">BUKA UNDANGAN</text>
+</svg>

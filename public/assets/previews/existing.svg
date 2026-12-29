@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#956c43"/>
+      <stop offset="48%" stop-color="#67432d"/>
+      <stop offset="100%" stop-color="#291910"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4b3027" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#7a5739" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6e7c0"/>
+      <stop offset="50%" stop-color="#cfa963"/>
+      <stop offset="100%" stop-color="#f0d99e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="760" fill="url(#bg)"/>
+  <rect x="26" y="26" width="548" height="708" stroke="#c9a75c" stroke-width="1.5"/>
+  <rect x="40" y="40" width="520" height="680" stroke="#d8c28a" stroke-opacity="0.55"/>
+  <circle cx="110" cy="140" r="3" fill="#f4d98c" opacity="0.8"/>
+  <circle cx="490" cy="160" r="4" fill="#f4d98c" opacity="0.7"/>
+  <circle cx="130" cy="610" r="3" fill="#f4d98c" opacity="0.7"/>
+  <circle cx="470" cy="590" r="3.5" fill="#f4d98c" opacity="0.8"/>
+  <path d="M220 590v-86l80-58 80 58v86H220Z" stroke="#d3b66f" stroke-opacity="0.35" stroke-width="3" fill="#d3b66f" fill-opacity="0.08"/>
+  <rect x="78" y="160" width="444" height="410" rx="6" fill="url(#card)" stroke="#d0b578" stroke-width="1.5"/>
+  <text x="300" y="222" text-anchor="middle" fill="#e4d1a0" font-family="Arial,sans-serif" font-size="13" letter-spacing="4">UNDANGAN KHITANAN &amp; TASYAKURAN</text>
+  <text x="300" y="302" text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif" font-size="56">Farel &amp; Fathan</text>
+  <line x1="220" y1="336" x2="380" y2="336" stroke="#d0b578" stroke-opacity="0.5"/>
+  <text x="300" y="376" text-anchor="middle" fill="#f9f0dd" fill-opacity="0.8" font-family="Georgia,serif" font-size="16">Kepada Yth.</text>
+  <text x="300" y="414" text-anchor="middle" fill="#fff2cc" font-family="Georgia,serif" font-size="24">Bapak/Ibu/Saudara/i</text>
+  <rect x="195" y="458" width="210" height="48" rx="24" fill="#4b2e1d" stroke="#d6bd7a"/>
+  <text x="300" y="487" text-anchor="middle" fill="#fff8e8" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">BUKA UNDANGAN</text>
+  <text x="300" y="672" text-anchor="middle" fill="#f6e7c0" font-family="Arial,sans-serif" font-size="13" letter-spacing="5">SENIN · 25 JANUARI 2027</text>
+</svg>
