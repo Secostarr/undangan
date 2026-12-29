@@ -196,8 +196,13 @@ export function JavaneseHeritage({ invitation, guestName, defaultGuest, onNaviga
   }, [eventDate]);
 
   useEffect(() => {
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (!opened) return;
     const elements = [...document.querySelectorAll('.jh-page .jh-reveal')];
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      elements.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
     const reveal = (el) => {
       el.classList.add('is-visible');
       observer.unobserve(el);
@@ -216,6 +221,16 @@ export function JavaneseHeritage({ invitation, guestName, defaultGuest, onNaviga
 
     elements.forEach((el) => observer.observe(el));
 
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const cover = document.querySelector('.jh-cover');
+        cover?.style.setProperty('--jh-parallax', `${Math.min(28, window.scrollY * 0.035)}px`);
+      });
+    };
+
     const sweep = () => {
       elements.forEach((el) => {
         if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < window.innerHeight * 0.95) {
@@ -225,12 +240,15 @@ export function JavaneseHeritage({ invitation, guestName, defaultGuest, onNaviga
     };
 
     window.addEventListener('scroll', sweep, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     const sweepTimer = window.setTimeout(sweep, 110);
 
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', sweep);
+      window.removeEventListener('scroll', onScroll);
       window.clearTimeout(sweepTimer);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [opened]);
 
@@ -324,6 +342,17 @@ export function JavaneseHeritage({ invitation, guestName, defaultGuest, onNaviga
       <header class={`jh-cover ${opened ? 'is-opened' : ''}`} id="jh-top">
         <div class="jh-kawung-layer" aria-hidden="true" />
         <div class="jh-warm-aura" aria-hidden="true" />
+        <div class="jh-forest-life" aria-hidden="true">
+          <i class="jh-bird is-one" />
+          <i class="jh-bird is-two" />
+          <i class="jh-bird is-three" />
+          <i class="jh-wind-leaf is-one" />
+          <i class="jh-wind-leaf is-two" />
+          <i class="jh-wind-leaf is-three" />
+          <i class="jh-cover-petal is-one" />
+          <i class="jh-cover-petal is-two" />
+          <i class="jh-cover-petal is-three" />
+        </div>
 
         <div class="jh-wayang-flank is-left" aria-hidden="true">
           <WayangReliefSvg />

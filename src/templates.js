@@ -36,7 +36,7 @@ export const templates = [
     available: true,
     description:
       'Nuansa sogan dan maroon keraton berpadu gunungan wayang, ukiran gebyok, batik kawung-parang, dan untaian melati emas yang berwibawa.',
-    previewImage: '/assets/previews/javanese-heritage.svg',
+    previewImage: '/assets/previews/javanese-forest-scene.svg',
     previewPath: '/jh27/bapak-budi',
     sampleCode: 'jh27',
     palette: ['#23140d', '#4d191b', '#c59b43', '#faf4e8'],

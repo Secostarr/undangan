@@ -91,7 +91,20 @@ body.is-javanese-heritage {
   place-items: center;
   padding: 28px 16px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 38%, #3c2216 0%, #23140d 55%, #140b07 100%);
+  isolation: isolate;
+  background-color: #40251f;
+  background-image: linear-gradient(180deg, rgba(34, 20, 15, 0.28), rgba(31, 17, 12, 0.42)), url('/assets/previews/javanese-forest-scene.svg');
+  background-position: center, center calc(45% + var(--jh-parallax, 0px));
+  background-size: cover;
+}
+
+.jh-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 44%, rgba(64, 37, 31, 0.12), rgba(31, 17, 12, 0.46) 88%);
+  pointer-events: none;
 }
 
 .jh-wayang-flank {
@@ -989,12 +1002,198 @@ body.is-javanese-heritage {
   }
 }
 
+/* Forest wildlife and quiet drifting petals */
+.jh-forest-life {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.jh-bird {
+  position: absolute;
+  width: 15px;
+  height: 8px;
+  border-top: 1.5px solid rgba(64, 37, 31, 0.72);
+  border-radius: 50%;
+  animation: jhBirdCross 16s linear infinite;
+}
+
+.jh-bird::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: -1px;
+  width: 12px;
+  height: 7px;
+  border-top: 1.5px solid rgba(64, 37, 31, 0.72);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+
+.jh-bird.is-one { top: 24%; left: -36px; animation-delay: 0s; }
+.jh-bird.is-two { top: 31%; left: -36px; animation-delay: 7s; transform: scale(.72); }
+.jh-bird.is-three { top: 18%; left: -36px; animation-delay: 12s; transform: scale(.55); }
+
+.jh-wind-leaf {
+  position: absolute;
+  width: 13px;
+  height: 7px;
+  border-radius: 90% 8% 90% 8%;
+  background: rgba(150, 145, 109, 0.82);
+  filter: blur(.15px);
+  animation: jhForestLeaf 12s ease-in-out infinite;
+}
+
+.jh-wind-leaf.is-one { left: 17%; top: 37%; animation-delay: 1s; }
+.jh-wind-leaf.is-two { right: 18%; top: 42%; animation-delay: 5s; }
+.jh-wind-leaf.is-three { left: 76%; top: 29%; animation-delay: 8s; }
+
+.jh-cover-petal {
+  position: absolute;
+  top: -20px;
+  width: 12px;
+  height: 17px;
+  border-radius: 75% 25% 70% 30%;
+  background: linear-gradient(140deg, #f2ddd2, #d8b9ae);
+  opacity: 0;
+  animation: jhPetalFall 17s linear infinite;
+}
+
+.jh-cover-petal.is-one { left: 22%; animation-delay: 1s; }
+.jh-cover-petal.is-two { left: 68%; animation-delay: 8s; }
+.jh-cover-petal.is-three { left: 83%; animation-delay: 13s; }
+
+@keyframes jhBirdCross {
+  0% { translate: -30px 0; opacity: 0; }
+  10% { opacity: .7; }
+  80% { opacity: .6; }
+  100% { translate: 115vw -35px; opacity: 0; }
+}
+
+@keyframes jhForestLeaf {
+  0%, 100% { translate: 0 0; rotate: -8deg; opacity: 0; }
+  18% { opacity: .75; }
+  55% { translate: 32px 25px; rotate: 78deg; opacity: .72; }
+  90% { opacity: 0; }
+}
+
+@keyframes jhPetalFall {
+  0% { translate: 0 -20px; rotate: 0deg; opacity: 0; }
+  10% { opacity: .7; }
+  70% { opacity: .55; }
+  100% { translate: 24px 110vh; rotate: 240deg; opacity: 0; }
+}
+
+/* Vintage storybook finishing: quieter silhouettes, paper, floral forest, and opening */
+.jh-cover-frame {
+  width: min(500px, 100%);
+  background: linear-gradient(160deg, rgba(64, 37, 31, 0.58), rgba(31, 17, 12, 0.7));
+  backdrop-filter: blur(2px);
+}
+
+.jh-cover-card {
+  background: linear-gradient(180deg, rgba(64, 37, 31, 0.9), rgba(40, 24, 19, 0.91));
+  box-shadow: inset 0 0 0 5px rgba(185, 150, 80, 0.07);
+}
+
+.jh-cover.is-opened .jh-cover-card {
+  animation: jhCoverOpen 0.75s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.jh-wayang-flank {
+  opacity: 0.2;
+  filter: sepia(0.3);
+}
+
+.jh-section-ivory {
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(169, 140, 120, 0.1), transparent 38%),
+    radial-gradient(ellipse at 80% 80%, rgba(150, 145, 109, 0.1), transparent 36%),
+    repeating-linear-gradient(0deg, rgba(64, 37, 31, 0.018) 0, rgba(64, 37, 31, 0.018) 1px, transparent 1px, transparent 5px);
+}
+
+.jh-section-beige {
+  background-image: linear-gradient(135deg, rgba(216, 185, 174, 0.25), transparent 55%), repeating-linear-gradient(0deg, rgba(64, 37, 31, 0.025) 0, rgba(64, 37, 31, 0.025) 1px, transparent 1px, transparent 6px);
+}
+
+.jh-gebyok-panel,
+.jh-event-card,
+.jh-rsvp-panel,
+.jh-gift-card {
+  border-radius: 22px;
+  border-color: rgba(185, 150, 80, 0.78);
+  box-shadow: 0 16px 44px rgba(64, 37, 31, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+}
+
+.jh-honoree-card,
+.jh-gallery-card {
+  border-color: rgba(185, 150, 80, 0.48);
+  background: linear-gradient(180deg, #fbf7ef, #f1e6d4);
+}
+
+.jh-section-royal {
+  background-color: #40251f;
+  background-image: linear-gradient(180deg, rgba(64, 37, 31, 0.93), rgba(39, 22, 17, 0.97));
+}
+
+.jh-closing {
+  background-image:
+    linear-gradient(180deg, rgba(64, 37, 31, 0.88), rgba(31, 17, 12, 0.95)),
+    url('/assets/previews/javanese-forest-scene.svg');
+  background-size: cover;
+  background-position: center 58%;
+}
+
+@keyframes jhCoverOpen {
+  0% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  55% { opacity: 0.92; transform: scale(0.985); filter: brightness(1.12); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+@media (max-width: 720px) {
+  .jh-cover {
+    padding: 22px 12px;
+    background-position: center, center 50%;
+  }
+
+  .jh-cover-frame {
+    width: min(430px, 100%);
+  }
+
+  .jh-cover-card {
+    padding: 27px 18px 34px;
+    background: linear-gradient(180deg, rgba(64, 37, 31, 0.84), rgba(40, 24, 19, 0.9));
+  }
+
+  .jh-gunungan-wrap {
+    width: clamp(88px, 24vw, 118px);
+  }
+
+  .jh-wayang-flank {
+    width: 76px;
+    opacity: 0.13;
+  }
+
+  .jh-melati-garland {
+    width: 32px;
+  }
+
+  .jh-section-royal .jh-side-wayang {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .jh-wayang-flank,
   .jh-gunungan-svg,
   .jh-gold-particle,
   .jh-warm-aura,
-  .jh-melati-garland {
+  .jh-melati-garland,
+  .jh-bird,
+  .jh-wind-leaf,
+  .jh-cover-petal {
     animation: none !important;
   }
 

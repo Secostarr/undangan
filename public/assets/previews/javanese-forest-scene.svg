@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" fill="none">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#786456"/><stop offset=".46" stop-color="#8c7563"/><stop offset="1" stop-color="#d8bca1"/></linearGradient>
+    <radialGradient id="mist"><stop stop-color="#ead9bd" stop-opacity=".6"/><stop offset="1" stop-color="#ead9bd" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#704b35"/><stop offset="1" stop-color="#40251f"/></linearGradient>
+    <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#604333"/><stop offset="1" stop-color="#312019"/></linearGradient>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#dfc27d"/><stop offset=".55" stop-color="#b99650"/><stop offset="1" stop-color="#80643a"/></linearGradient>
+    <pattern id="grain" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M5 7h1M28 34h1M41 12h1M14 43h1" stroke="#f7f0e4" stroke-opacity=".22" stroke-width="2"/><circle cx="34" cy="19" r=".8" fill="#40251f" fill-opacity=".25"/></pattern>
+    <pattern id="kawung" width="42" height="42" patternUnits="userSpaceOnUse"><g fill="none" stroke="#b99650" stroke-opacity=".56" stroke-width="1"><ellipse cx="21" cy="10" rx="5" ry="8"/><ellipse cx="21" cy="32" rx="5" ry="8"/><ellipse cx="10" cy="21" rx="8" ry="5"/><ellipse cx="32" cy="21" rx="8" ry="5"/><circle cx="21" cy="21" r="1.7" fill="#b99650"/></g></pattern>
+    <filter id="wash" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+    <g id="leaf"><path d="M0 0C-26-31-22-55 2-67C25-48 24-24 0 0Z" fill="#96916d"/><path d="M0-2 2-60" stroke="#635d47" stroke-opacity=".7" stroke-width="2"/></g>
+    <g id="flower"><g fill="#d8b9ae" stroke="#f0ddd2" stroke-width="2"><ellipse cy="-14" ry="17" rx="10"/><ellipse cy="-14" ry="17" rx="10" transform="rotate(45)"/><ellipse cy="-14" ry="17" rx="10" transform="rotate(90)"/><ellipse cy="-14" ry="17" rx="10" transform="rotate(135)"/><ellipse cy="-14" ry="17" rx="10" transform="rotate(180)"/><ellipse cy="-14" ry="17" rx="10" transform="rotate(225)"/><ellipse cy="-14" ry="17" rx="10" transform="rotate(270)"/><ellipse cy="-14" ry="17" rx="10" transform="rotate(315)"/></g><circle r="8" fill="#b99650"/></g>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#paper)"/>
+  <rect width="1000" height="1250" fill="url(#grain)"/>
+  <ellipse cx="500" cy="470" rx="460" ry="280" fill="url(#mist)"/>
+  <!-- distant woodland layers -->
+  <g fill="#59483b" opacity=".55" filter="url(#soft)"><path d="M0 458 56 270l54 188 46-222 70 222 53-194 69 194v205H0Z"/><path d="M622 467 688 238l68 229 53-198 63 198 54-236 74 236v200H622Z"/></g>
+  <g fill="#71604d" opacity=".64"><path d="M0 494 70 300l72 194 55-226 78 226 52-186 70 186v205H0Z"/><path d="M600 490 674 273l72 217 48-190 69 190 63-226 74 226v210H600Z"/></g>
+  <!-- old trees, painterly trunks -->
+  <g stroke-linecap="round"><path d="M75 0C106 122 65 260 102 462M173 0c-13 151 30 275-4 428M848 0c-24 142 18 298-11 461M930 0c20 132-26 283 4 445" stroke="#40251f" stroke-opacity=".8" stroke-width="32"/><path d="M76 0c30 100-9 188-44 242m103-157 72 78M850 0c-25 110-91 153-127 215m207-126 55 89" stroke="#40251f" stroke-opacity=".72" stroke-width="15"/></g>
+  <g fill="#96916d" opacity=".84"><ellipse cx="72" cy="96" rx="142" ry="88"/><ellipse cx="186" cy="152" rx="126" ry="75"/><ellipse cx="863" cy="102" rx="155" ry="92"/><ellipse cx="753" cy="167" rx="123" ry="72"/><ellipse cx="480" cy="150" rx="210" ry="85" opacity=".25"/></g>
+  <g fill="#756f53" opacity=".6"><circle cx="40" cy="140" r="60"/><circle cx="130" cy="90" r="78"/><circle cx="226" cy="164" r="52"/><circle cx="940" cy="148" r="64"/><circle cx="838" cy="72" r="78"/><circle cx="758" cy="162" r="52"/></g>
+  <!-- horizon and forest floor -->
+  <path d="M0 588c172-58 304 32 493-6 175-35 319-22 507 25v643H0Z" fill="#7b6754" opacity=".82"/>
+  <path d="M0 688c180-72 327 22 506-24 180-47 332-18 494 28v558H0Z" fill="#a98c78" opacity=".52"/>
+  <!-- symmetrical antique-gold suspended ornaments -->
+  <g stroke="url(#gold)" stroke-width="3" fill="none" opacity=".9"><path d="M265 0v205m470-205v205"/><path d="M265 72c-40 27-40 65 0 88 40-23 40-61 0-88Zm470 0c-40 27-40 65 0 88 40-23 40-61 0-88Z"/><circle cx="265" cy="185" r="10" fill="#b99650"/><circle cx="735" cy="185" r="10" fill="#b99650"/><path d="M265 196v45m470-45v45"/></g>
+  <!-- central Gunungan / kayon -->
+  <g opacity=".82"><path d="M500 232c43 72 112 123 126 224H374c14-101 83-152 126-224Z" fill="#40251f" fill-opacity=".82" stroke="url(#gold)" stroke-width="4"/><path d="M500 258c32 57 82 95 96 174H404c14-79 64-117 96-174Z" stroke="#d8b76c" stroke-opacity=".7" stroke-width="2" fill="none"/><path d="M500 290v130m0-94c-26-26-52-42-74-48m74 48c26-26 52-42 74-48m-74 98c-33-22-59-24-85-12m85 12c33-22 59-24 85-12" stroke="#d8b76c" stroke-width="2"/><circle cx="500" cy="285" r="7" fill="#d8b76c"/></g>
+  <!-- Joglo is the dominant central landmark -->
+  <g stroke="#39231a" stroke-linejoin="round">
+    <path d="M244 716 500 502l256 214-30 17-226-174-226 174Z" fill="url(#roof)" stroke="url(#gold)" stroke-width="5"/>
+    <path d="M311 708 500 560l189 148-25 17-164-127-164 127Z" fill="#4b3024" stroke="#b99650" stroke-width="3"/>
+    <path d="M370 738V631l130-96 130 96v107Z" fill="url(#wood)" stroke="#b99650" stroke-width="4"/>
+    <path d="M400 737V645l100-74 100 74v92" stroke="#d2b66e" stroke-width="2" fill="#5b3b2b"/>
+    <path d="M428 737V664l72-54 72 54v73" fill="#302019" stroke="#b99650" stroke-width="3"/>
+    <path d="M500 610v127m-100-78h200" stroke="#b99650" stroke-width="3"/>
+    <path d="M370 630h260M356 645h288" stroke="#d8b76c" stroke-width="3"/>
+    <path d="M377 682c12-21 25-21 37 0m172 0c12-21 25-21 37 0M394 709c12-21 25-21 37 0m138 0c12-21 25-21 37 0" stroke="#d8b76c" stroke-width="2" fill="none"/>
+    <!-- carved pillars and plinth -->
+    <path d="M379 628v109m45-143v143m152-143v143m45-109v109" stroke="#c4a45b" stroke-width="8"/>
+    <path d="M368 739h264l24 18H344Z" fill="#40251f" stroke="#c59b43" stroke-width="4"/>
+    <path d="M275 718h450" stroke="#d8b76c" stroke-width="3"/>
+  </g>
+  <!-- low garden, painterly floral border -->
+  <g fill="#4e543c"><path d="M0 976c122-85 218-49 317 9-117 12-184 67-317 50Zm1000 0c-122-85-218-49-317 9 117 12 184 67 317 50Z"/><path d="M0 1088c127-73 229-49 341 19-138-2-219 49-341 41Zm1000 0c-127-73-229-49-341 19 138-2 219 49 341 41Z"/></g>
+  <g opacity=".94"><use href="#flower" x="146" y="1032"/><use href="#flower" x="232" y="1114" transform="scale(.8) translate(58 278)"/><use href="#flower" x="346" y="1068" transform="scale(.72) translate(136 415)"/><use href="#flower" x="854" y="1032"/><use href="#flower" x="768" y="1114" transform="scale(.8) translate(192 278)"/><use href="#flower" x="654" y="1068" transform="scale(.72) translate(254 415)"/></g>
+  <g fill="#96916d"><use href="#leaf" x="104" y="1095" transform="rotate(-34 104 1095)"/><use href="#leaf" x="188" y="1160" transform="rotate(38 188 1160)"/><use href="#leaf" x="320" y="1130" transform="rotate(-22 320 1130)"/><use href="#leaf" x="896" y="1095" transform="rotate(34 896 1095)"/><use href="#leaf" x="812" y="1160" transform="rotate(-38 812 1160)"/><use href="#leaf" x="680" y="1130" transform="rotate(22 680 1130)"/></g>
+  <!-- restrained lower batik border and fine gold frame -->
+  <rect x="20" y="20" width="960" height="1210" rx="4" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="31" y="31" width="938" height="1188" rx="3" stroke="#e1c57e" stroke-opacity=".52" stroke-width="1"/>
+  <rect x="34" y="1190" width="932" height="28" fill="url(#kawung)" opacity=".82"/>
+  <path d="M35 1188h930M35 1219h930" stroke="#b99650" stroke-width="2"/>
+</svg>
