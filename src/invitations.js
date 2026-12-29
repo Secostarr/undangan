@@ -60,6 +60,13 @@ const records = [
       template: 'modern-bloom',
     },
   },
+  {
+    code: 'jh27',
+    invitation: {
+      ...sharedInvitation,
+      template: 'javanese-heritage',
+    },
+  },
 ];
 
 const registry = Object.create(null);

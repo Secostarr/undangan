@@ -4,6 +4,7 @@ import { invitations, legacyInvitation } from './invitations.js';
 import { templates } from './templates.js';
 import { CatalogPage } from './pages/CatalogPage.jsx';
 import { ModernBloom } from './templates/ModernBloom.jsx';
+import { JavaneseHeritage } from './templates/JavaneseHeritage.jsx';
 import './style.css';
 
 const DEFAULT_GUEST = 'Bapak/Ibu/Saudara/i';
@@ -76,6 +77,16 @@ function App() {
   if (route.invitation.template === 'modern-bloom') {
     return (
       <ModernBloom
+        invitation={route.invitation}
+        guestName={route.guestName}
+        defaultGuest={DEFAULT_GUEST}
+        onNavigate={navigate}
+      />
+    );
+  }
+  if (route.invitation.template === 'javanese-heritage') {
+    return (
+      <JavaneseHeritage
         invitation={route.invitation}
         guestName={route.guestName}
         defaultGuest={DEFAULT_GUEST}

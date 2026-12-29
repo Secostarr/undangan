@@ -32,13 +32,14 @@ export const templates = [
     slug: 'javanese-heritage',
     name: 'Javanese Heritage',
     category: 'Adat Jawa & Wayang',
-    status: 'Konsep Baru',
-    available: false,
+    status: 'Siap Pakai',
+    available: true,
     description:
-      'Nuansa sogan gelap berpadu ornamen gunungan wayang dan motif kawung emas yang anggun, sakral, dan berwibawa.',
+      'Nuansa sogan dan maroon keraton berpadu gunungan wayang, ukiran gebyok, batik kawung-parang, dan untaian melati emas yang berwibawa.',
     previewImage: '/assets/previews/javanese-heritage.svg',
-    previewPath: '/templates/javanese-heritage',
-    palette: ['#21140c', '#c99b44', '#e8d8b7', '#3a2618'],
+    previewPath: '/jh27/bapak-budi',
+    sampleCode: 'jh27',
+    palette: ['#23140d', '#4d191b', '#c59b43', '#faf4e8'],
   },
 ];
 

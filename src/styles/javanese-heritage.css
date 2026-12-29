@@ -1,0 +1,1009 @@
+body.is-javanese-heritage {
+  background: #1d100a;
+  color: #faf4e8;
+  font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+}
+
+.jh-page {
+  --jh-gold: #c59b43;
+  --jh-gold-light: #e4c67b;
+  --jh-brown: #23140d;
+  --jh-brown-deep: #170d08;
+  --jh-ivory: #faf4e8;
+  --jh-maroon: #4d191b;
+  --jh-maroon-light: #692326;
+  --jh-beige: #e7d8be;
+  --jh-muted: #6c5746;
+  position: relative;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--jh-brown);
+  color: var(--jh-ivory);
+  font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+  line-height: 1.7;
+}
+
+.jh-page section {
+  background: transparent;
+  background-image: none;
+  padding: 0;
+}
+
+.jh-wrap {
+  width: min(960px, calc(100% - 36px));
+  margin-inline: auto;
+}
+
+.jh-relative {
+  position: relative;
+  z-index: 2;
+}
+
+/* Batik Kawung & Parang patterns */
+.jh-kawung-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c59b43' stroke-width='0.9'%3E%3Cellipse cx='28' cy='14' rx='7' ry='12'/%3E%3Cellipse cx='28' cy='42' rx='7' ry='12'/%3E%3Cellipse cx='14' cy='28' rx='12' ry='7'/%3E%3Cellipse cx='42' cy='28' rx='12' ry='7'/%3E%3Ccircle cx='28' cy='28' r='2.2' fill='%23c59b43'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+.jh-parang-band {
+  height: 22px;
+  background-color: var(--jh-maroon);
+  border-top: 1px solid rgba(197, 155, 67, 0.55);
+  border-bottom: 1px solid rgba(197, 155, 67, 0.55);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M-6 22L16 0M6 22L28 0M18 22L40 0M30 22L52 0' stroke='%23c59b43' stroke-opacity='0.48' stroke-width='2'/%3E%3Ccircle cx='11' cy='11' r='2' fill='%23e4c67b' fill-opacity='0.5'/%3E%3Ccircle cx='33' cy='11' r='2' fill='%23e4c67b' fill-opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Warm light aura & floating gold dust */
+.jh-warm-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, rgba(197, 155, 67, 0.22) 0%, rgba(77, 25, 27, 0.25) 45%, transparent 72%);
+  animation: jhWarmAura 6.5s ease-in-out infinite;
+}
+
+.jh-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.jh-gold-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f7e6b7 0%, #c59b43 70%, transparent 100%);
+  box-shadow: 0 0 8px rgba(228, 198, 123, 0.75);
+  opacity: 0.45;
+  animation: jhGoldDust 8.5s ease-in-out infinite;
+}
+
+/* Cover */
+.jh-cover {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, #3c2216 0%, #23140d 55%, #140b07 100%);
+}
+
+.jh-wayang-flank {
+  position: absolute;
+  bottom: 4%;
+  width: clamp(110px, 18vw, 200px);
+  opacity: 0.42;
+  pointer-events: none;
+  z-index: 1;
+  animation: jhWayangFloat 7s ease-in-out infinite;
+}
+
+.jh-wayang-flank.is-left {
+  left: max(8px, 3vw);
+}
+
+.jh-wayang-flank.is-right {
+  right: max(8px, 3vw);
+  animation-delay: -3.2s;
+}
+
+.jh-wayang-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.jh-wayang-svg.is-mirrored {
+  transform: scaleX(-1);
+}
+
+.jh-cover-frame {
+  position: relative;
+  z-index: 2;
+  width: min(540px, 100%);
+  padding: 12px;
+  border: 1px solid rgba(197, 155, 67, 0.65);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(77, 25, 27, 0.52), rgba(23, 13, 8, 0.85));
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
+.jh-melati-garland {
+  position: absolute;
+  top: 14px;
+  width: 52px;
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: top center;
+  animation: jhGarlandSway 6.2s ease-in-out infinite;
+}
+
+.jh-melati-garland.is-left {
+  left: 10px;
+}
+
+.jh-melati-garland.is-right {
+  right: 10px;
+  animation-delay: -2.4s;
+}
+
+.jh-cover-card {
+  position: relative;
+  padding: 32px 26px 38px;
+  border: 1px solid rgba(228, 198, 123, 0.45);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(35, 20, 13, 0.94) 0%, rgba(23, 13, 8, 0.97) 100%);
+  text-align: center;
+}
+
+.jh-gunungan-wrap {
+  width: clamp(106px, 24vw, 138px);
+  margin: 0 auto 12px;
+}
+
+.jh-gunungan-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  animation: jhGununganGlow 4.5s ease-in-out infinite;
+}
+
+.jh-gunungan-svg.is-compact {
+  width: 78px;
+  margin-inline: auto;
+}
+
+.jh-eyebrow,
+.jh-kicker {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--jh-gold-light);
+}
+
+.jh-kicker {
+  color: var(--jh-maroon);
+}
+
+.jh-kicker.is-gold {
+  color: var(--jh-gold-light);
+}
+
+.jh-cover h1 {
+  margin: 12px 0 8px;
+  font: 400 clamp(2.35rem, 8vw, 3.6rem)/1.12 Georgia, serif;
+  color: var(--jh-ivory);
+  text-shadow: 0 2px 16px rgba(197, 155, 67, 0.22);
+}
+
+.jh-cover h1 em {
+  color: var(--jh-gold);
+  font-style: italic;
+  font-size: 0.72em;
+}
+
+.jh-cover-date {
+  margin: 0 0 22px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--jh-beige);
+}
+
+.jh-guest-plaque {
+  max-width: 340px;
+  margin: 0 auto 24px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(77, 25, 27, 0.65), rgba(45, 19, 13, 0.88));
+  border: 1px solid rgba(197, 155, 67, 0.55);
+}
+
+.jh-guest-plaque span {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--jh-beige);
+  margin-bottom: 3px;
+}
+
+.jh-guest-plaque strong {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #fff6e1;
+}
+
+/* Buttons */
+.jh-btn {
+  min-height: 44px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jh-btn:hover {
+  transform: translateY(-2px);
+}
+
+.jh-btn-gold {
+  background: linear-gradient(135deg, #d8b76a, #b88b35);
+  color: #1b0f0a;
+  border-color: #f0d797;
+  box-shadow: 0 10px 26px rgba(197, 155, 67, 0.28);
+}
+
+.jh-btn-gold:hover {
+  background: linear-gradient(135deg, #e5c984, #c59b43);
+}
+
+.jh-btn-maroon {
+  background: var(--jh-maroon);
+  color: var(--jh-ivory);
+  border-color: rgba(197, 155, 67, 0.7);
+}
+
+.jh-btn-maroon:hover {
+  background: var(--jh-maroon-light);
+}
+
+.jh-btn-outline {
+  background: transparent;
+  color: var(--jh-maroon);
+  border-color: rgba(77, 25, 27, 0.35);
+}
+
+.jh-btn-outline:hover {
+  background: rgba(77, 25, 27, 0.08);
+}
+
+/* Main Content */
+.jh-main {
+  display: none;
+}
+
+.jh-main.is-open {
+  display: block;
+  animation: jhAppear 0.75s ease both;
+}
+
+.jh-page .jh-section {
+  position: relative;
+  overflow: hidden;
+  padding: 78px 0;
+}
+
+.jh-section-ivory {
+  background: var(--jh-ivory);
+  color: var(--jh-brown);
+}
+
+.jh-section-beige {
+  background: var(--jh-beige);
+  color: var(--jh-brown);
+}
+
+.jh-section-royal {
+  background: radial-gradient(circle at 50% 25%, #3a1f14 0%, #23140d 62%, #170d08 100%);
+  color: var(--jh-ivory);
+}
+
+/* Symmetrical Gebyok Panel */
+.jh-gebyok-panel {
+  position: relative;
+  padding: 46px 34px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f5ecdc 100%);
+  border: 2px solid var(--jh-gold);
+  box-shadow:
+    inset 0 0 0 5px #f5ecdc,
+    inset 0 0 0 6px rgba(197, 155, 67, 0.45),
+    0 20px 50px rgba(23, 13, 8, 0.14);
+  text-align: center;
+}
+
+.jh-gebyok-svg {
+  width: min(320px, 100%);
+  height: auto;
+  display: block;
+  margin: 0 auto 14px;
+}
+
+.jh-gebyok-svg.is-small {
+  width: min(230px, 85%);
+  margin-bottom: 10px;
+}
+
+.jh-lead {
+  max-width: 600px;
+  margin: 14px auto 30px;
+  color: var(--jh-muted);
+  font-size: 1.02rem;
+}
+
+.jh-honorees {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  max-width: 740px;
+  margin: 0 auto 26px;
+}
+
+.jh-honoree-card {
+  padding: 20px 16px 24px;
+  border-radius: 14px;
+  background: var(--jh-ivory);
+  border: 1px solid rgba(197, 155, 67, 0.65);
+  box-shadow: 0 10px 24px rgba(35, 20, 13, 0.08);
+}
+
+.jh-portrait-frame {
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+  border-radius: 120px 120px 10px 10px;
+  overflow: hidden;
+  border: 2px solid var(--jh-gold);
+  margin-bottom: 14px;
+  background: var(--jh-brown);
+}
+
+.jh-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
+
+.jh-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--jh-beige);
+  border: 1px solid rgba(197, 155, 67, 0.55);
+  color: var(--jh-maroon);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.jh-badge.is-maroon {
+  background: var(--jh-maroon);
+  color: var(--jh-ivory);
+  border-color: rgba(228, 198, 123, 0.55);
+}
+
+.jh-honoree-card h2 {
+  margin: 10px 0 4px;
+  font: 400 1.38rem/1.25 Georgia, serif;
+  color: var(--jh-brown);
+}
+
+.jh-honoree-card small {
+  color: var(--jh-muted);
+  font-size: 0.84rem;
+}
+
+.jh-honoree-mid {
+  font: italic 2.1rem/1 Georgia, serif;
+  color: var(--jh-gold);
+}
+
+.jh-parents {
+  margin: 0 auto 8px;
+  color: var(--jh-muted);
+  font-size: 0.96rem;
+}
+
+.jh-parents strong {
+  color: var(--jh-brown);
+}
+
+.jh-gold-rule {
+  height: 1px;
+  max-width: 260px;
+  margin: 26px auto 22px;
+  background: linear-gradient(90deg, transparent, var(--jh-gold), transparent);
+}
+
+.jh-verse {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.jh-verse-ar {
+  margin: 0 0 10px;
+  font-size: 1.95rem;
+  line-height: 1.8;
+  color: var(--jh-maroon);
+}
+
+.jh-verse blockquote {
+  margin: 0 0 8px;
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--jh-brown);
+}
+
+.jh-verse cite {
+  font-style: normal;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jh-gold);
+}
+
+/* Section Headers & Side Wayang */
+.jh-section-head {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.jh-section-head h2 {
+  margin: 10px 0 10px;
+  font: 400 clamp(1.9rem, 4.6vw, 2.65rem)/1.18 Georgia, serif;
+  color: var(--jh-brown);
+}
+
+.jh-section-head.is-light h2 {
+  color: var(--jh-ivory);
+}
+
+.jh-date-plaque {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(77, 25, 27, 0.7);
+  border: 1px solid rgba(228, 198, 123, 0.5);
+  color: var(--jh-gold-light);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+}
+
+.jh-muted {
+  color: var(--jh-muted);
+  font-size: 0.92rem;
+}
+
+.jh-side-wayang {
+  position: absolute;
+  bottom: 12px;
+  width: clamp(110px, 16vw, 175px);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.jh-side-wayang.is-left {
+  left: -16px;
+}
+
+.jh-side-wayang.is-right {
+  right: -16px;
+}
+
+/* Countdown */
+.jh-countdown {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.jh-count-box {
+  min-width: 82px;
+  padding: 15px 10px;
+  text-align: center;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(77, 25, 27, 0.82), rgba(35, 20, 13, 0.95));
+  border: 1px solid rgba(197, 155, 67, 0.65);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+}
+
+.jh-count-box strong {
+  display: block;
+  font: 400 1.85rem/1.1 Georgia, serif;
+  color: var(--jh-gold-light);
+}
+
+.jh-count-box span {
+  display: block;
+  margin-top: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jh-beige);
+}
+
+/* Event Grid */
+.jh-event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.jh-event-card {
+  padding: 28px 24px 32px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f3e8d4 100%);
+  color: var(--jh-brown);
+  border: 2px solid var(--jh-gold);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.jh-event-card h3 {
+  margin: 14px 0 16px;
+  font: 400 1.5rem/1.25 Georgia, serif;
+  color: var(--jh-brown);
+}
+
+.jh-event-meta {
+  width: 100%;
+  padding: 15px 0 18px;
+  margin-bottom: 18px;
+  border-top: 1px solid rgba(197, 155, 67, 0.45);
+  border-bottom: 1px solid rgba(197, 155, 67, 0.45);
+}
+
+.jh-event-meta p {
+  margin: 4px 0;
+  font-size: 0.92rem;
+}
+
+.jh-event-meta strong {
+  color: var(--jh-maroon);
+  margin-right: 6px;
+}
+
+/* Gallery */
+.jh-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.jh-gallery-card {
+  margin: 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--jh-ivory);
+  border: 1.5px solid var(--jh-gold);
+  box-shadow: 0 12px 30px rgba(35, 20, 13, 0.12);
+}
+
+.jh-gallery-frame {
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(197, 155, 67, 0.45);
+  background: var(--jh-brown);
+}
+
+.jh-gallery-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.jh-gallery-card:hover .jh-gallery-frame img {
+  transform: scale(1.04);
+}
+
+.jh-gallery-card figcaption {
+  padding: 10px 6px 2px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--jh-muted);
+}
+
+/* RSVP */
+.jh-rsvp-panel {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.jh-form {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+}
+
+.jh-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--jh-maroon);
+}
+
+.jh-field input,
+.jh-field select,
+.jh-field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(197, 155, 67, 0.65);
+  background: #ffffff;
+  color: var(--jh-brown);
+  font: inherit;
+  font-size: 0.96rem;
+}
+
+.jh-field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.jh-submit {
+  width: 100%;
+}
+
+.jh-rsvp-status {
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(77, 25, 27, 0.08);
+  border: 1px solid rgba(77, 25, 27, 0.25);
+  color: var(--jh-maroon);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Gift */
+.jh-gift-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.jh-gift-card {
+  padding: 28px 22px;
+  border-radius: 16px;
+  background: var(--jh-ivory);
+  border: 1.5px solid var(--jh-gold);
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(35, 20, 13, 0.1);
+}
+
+.jh-gift-card strong {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 1.32rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--jh-brown);
+}
+
+.jh-gift-card p {
+  margin: 0 0 18px;
+  font-size: 0.84rem;
+  color: var(--jh-muted);
+}
+
+/* Closing */
+.jh-closing {
+  position: relative;
+  overflow: hidden;
+  padding: 82px 0 92px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 40%, #3d1d17 0%, #23140d 62%, #150b07 100%);
+  border-top: 2px solid var(--jh-gold);
+}
+
+.jh-closing-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.jh-closing h2 {
+  margin: 10px 0 14px;
+  font: 400 clamp(2rem, 5vw, 2.85rem)/1.15 Georgia, serif;
+  color: var(--jh-ivory);
+}
+
+.jh-closing-msg {
+  margin: 0 auto 20px;
+  color: var(--jh-beige);
+  font-size: 1.02rem;
+}
+
+.jh-closing-parents {
+  margin: 0 0 24px;
+  font-size: 0.88rem;
+  color: var(--jh-gold-light);
+}
+
+.jh-closing-parents span {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.05rem;
+  color: var(--jh-ivory);
+}
+
+.jh-catalog-link {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--jh-gold-light);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(228, 198, 123, 0.55);
+  padding-bottom: 2px;
+}
+
+.jh-catalog-link:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Floating quick nav */
+.jh-float {
+  position: fixed;
+  right: max(14px, calc((100vw - 1020px) / 2));
+  bottom: 20px;
+  z-index: 25;
+  display: grid;
+  gap: 8px;
+}
+
+.jh-float button,
+.jh-float a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--jh-gold);
+  background: rgba(35, 20, 13, 0.94);
+  color: var(--jh-gold-light);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  font-size: 1rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.jh-float button:hover,
+.jh-float a:hover {
+  transform: translateY(-2px);
+  background: var(--jh-maroon);
+}
+
+/* Idle Keyframes */
+@keyframes jhWayangFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(1.2deg); }
+}
+
+@keyframes jhGununganGlow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(197, 155, 67, 0.25)); }
+  50% { filter: drop-shadow(0 0 22px rgba(228, 198, 123, 0.55)); }
+}
+
+@keyframes jhGoldDust {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0.2; }
+  50% { transform: translate3d(8px, -22px, 0) scale(1.25); opacity: 0.8; }
+}
+
+@keyframes jhWarmAura {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+@keyframes jhGarlandSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes jhAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Scroll Animations */
+.jh-reveal {
+  transition-property: opacity, transform;
+  transition-duration: 0.9s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--jh-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.jh-fade-up:not(.is-visible),
+.jh-stagger-card:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+.jh-fade-up.is-visible,
+.jh-stagger-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.jh-gunungan-reveal:not(.is-visible) {
+  opacity: 0;
+  transform: scale(0.82) translate3d(0, 20px, 0);
+}
+
+.jh-gunungan-reveal.is-visible {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+.jh-wayang-left:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(-56px, 0, 0);
+}
+
+.jh-wayang-left.is-visible {
+  opacity: 0.3;
+  transform: translate3d(0, 0, 0);
+}
+
+.jh-wayang-right:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(56px, 0, 0);
+}
+
+.jh-wayang-right.is-visible {
+  opacity: 0.3;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Progressive carving stroke reveal */
+.jh-carving-reveal .jh-carve-stroke {
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
+  transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jh-carving-reveal.is-visible .jh-carve-stroke {
+  stroke-dashoffset: 0;
+}
+
+.jh-carving-reveal .jh-melati-cluster {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.7);
+  transition: opacity 0.6s ease 0.45s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.45s;
+}
+
+.jh-carving-reveal.is-visible .jh-melati-cluster {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (max-width: 720px) {
+  .jh-page .jh-section {
+    padding: 58px 0;
+  }
+
+  .jh-cover-card {
+    padding: 26px 16px 32px;
+  }
+
+  .jh-melati-garland {
+    width: 38px;
+    top: 8px;
+  }
+
+  .jh-gebyok-panel {
+    padding: 32px 18px;
+  }
+
+  .jh-honorees {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .jh-honoree-mid {
+    font-size: 1.6rem;
+  }
+
+  .jh-countdown {
+    gap: 8px;
+  }
+
+  .jh-count-box {
+    min-width: calc((100% - 24px) / 4);
+    padding: 12px 6px;
+  }
+
+  .jh-event-grid,
+  .jh-gallery-grid,
+  .jh-gift-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jh-wayang-flank,
+  .jh-side-wayang {
+    width: 96px;
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jh-wayang-flank,
+  .jh-gunungan-svg,
+  .jh-gold-particle,
+  .jh-warm-aura,
+  .jh-melati-garland {
+    animation: none !important;
+  }
+
+  .jh-reveal,
+  .jh-carving-reveal .jh-carve-stroke,
+  .jh-carving-reveal .jh-melati-cluster {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
